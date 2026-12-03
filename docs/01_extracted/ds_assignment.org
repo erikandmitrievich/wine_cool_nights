@@ -1,0 +1,159 @@
+#+title: Ds Assignment
+#+author: Erik An
+#+email: obluda2173@gmail.com
+#+date: <2026-12-01>
+#+lastmod: <2026-12-01 16:32>
+#+options: toc:nil num:nil tags:nil
+#+startup: overview inlineimages
+
+* Overview
+
+| Option               | Max | Prep | Process | Delivery | Extra | Essay | Pitch |
+|----------------------+-----+------+---------+----------+-------+-------+-------|
+| Pollution            |  30 |    7 |       7 |        3 |     8 |     3 |     2 |
+| Temperature          |  28 |    6 |       6 |        3 |     8 |     3 |     2 |
+| Urbanization         |  26 |    5 |       5 |        3 |     8 |     3 |     2 |
+| Green infrastructure |  24 |    4 |       4 |        3 |     8 |     3 |     2 |
+| Traffic              |  22 |    3 |       3 |        3 |     8 |     3 |     2 |
+
+* Categories identical across all options
+
+** Student extra (8 pts)
+
+Extra sources, analysis or findings.
+
+** Essay (3 pts)
+
+Write an essay of max 3 pages, to which is possible to add max 1 page of figures, max 1 page of references and max 1 page of annex.
+
+** Presentation (2 pts)
+
+Pitch your work in 90 seconds and prepare the material needed (only lectures on 7.1 and 8.1).
+
+* Pollution (30 pts)
+
+Source: CAMS European air quality reanalyses
+
+** Data preparation (7 pts)
+
+- Download CAMS European air quality reanalysis data for PM2.5 components (total organic matter and total elementary carbon) for 3 cities for the periods 2020–2025.
+
+- Compute daily mean PM2.5 concentrations (µg/m³) for each city.
+
+- Create one dataset for each period containing daily PM2.5 values.
+
+- For each city and each year, count the number of exceedance days, defined as days with PM2.5 concentration above 25 µg/m³.
+
+** Data process (7 pts)
+
+- Create yearly summary for both periods: yearly mean exceedance-day counts and yearly mean PM2.5 concentration during exceedance days.
+
+- Plot and make visualizations to compare PM2.5 exceedance days between the two periods and across the three cities.
+
+** Data delivery (3 pts)
+
+- Build a simple API endpoint or query interface that returns exceedance counts, averages, and comparisons by city and period or equivalents.
+
+- Upload your project on GitHub and make it visible only after the deadline.
+
+* Temperature (28 pts)
+
+Source: https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=download
+
+** Data preparation (6 pts)
+
+- Download ERA5 hourly 2m temperature data for 3 cities for 2000–2005 and 2020–2025.
+
+- Compute daily minimum temperature in Celsius for each city.
+
+- Create one dataset for each period containing daily minimum temperature values.
+
+- For each city and each year, count the number of tropical nights, defined as nights with minimum temperature above 20°C.
+
+** Data process (6 pts)
+
+- Create monthly climatologies for both periods: monthly mean tropical-night counts and monthly mean minimum temperature during tropical nights.
+
+- Plot and make visualizations to compare tropical nights between the two periods and across the three cities.
+
+** Data delivery (3 pts)
+
+- Build a simple API endpoint or query interface that returns counts, averages, and comparisons by city and period or equivalents.
+
+- Upload your project on GitHub and make it visible only after the deadline.
+
+* Urbanization (26 pts)
+
+Sources:
+
+- https://gateway.euro.who.int/en/indicators/hfa_26-0150-of-urban-population/
+
+- https://gateway.euro.who.int/en/indicators/hfa_27-0160-average-population-density-per-km2/
+
+** Data preparation (5 pts)
+
+- Download annual data for urban population share (%) and average population density (people/km²) for 3 countries for the period 2000–2020.
+
+- Extract and clean both indicators, ensuring consistent formatting and units.
+
+- Create one dataset per indicator containing yearly values for each country.
+
+** Data process (5 pts)
+
+- Construct a composite Urbanization Index.
+
+- Plot and make visualizations to compare the indicators across countries over time.
+
+** Data delivery (3 pts)
+
+- Build a simple API endpoint or query interface that returns indicator values, yearly trends, index values, and country comparisons or equivalents.
+
+- Upload your project on GitHub and make it visible only after the deadline.
+
+* Green infrastructure (24 pts)
+
+Source: https://data.jrc.ec.europa.eu/dataset/jrc-luisa-ui-green-infrastructure-ref-2014#data-access
+
+** Data preparation (4 pts)
+
+- Download the green infrastructure per capita dataset for 3 countries for the period 2010–2050.
+
+- Create one file containing the 5-year data aggregation for each country.
+
+- Consider the first 5-year period as reference.
+
+** Data process (4 pts)
+
+- Construct a Green Infrastructure Change Index.
+
+- Plot and make visualizations to compare the indicators across countries over time.
+
+** Data delivery (3 pts)
+
+- Build a simple API endpoint or query interface that returns indicator values, yearly trends, index values, and country comparisons or equivalents.
+
+- Upload your project on GitHub and make it visible only after the deadline.
+
+* Traffic (22 pts)
+
+Source: https://w3.unece.org/PXWeb2015/pxweb/en/STAT/STAT__40-TRTRANS__02-TRROAD/01_en_TRRoadVehKm_r.px/
+
+** Data preparation (3 pts)
+
+- Download the motor vehicle movements dataset for 3 countries for the period 1993–2023.
+
+- Create one file containing the 3-year aggregated data for each country.
+
+- Consider the first 3-year period as reference.
+
+** Data process (3 pts)
+
+- Construct a Traffic Change Index.
+
+- Plot and make visualizations to compare the indicators across countries over time.
+
+** Data delivery (3 pts)
+
+- Build a simple API endpoint or query interface that returns indicator values, yearly trends, index values, and country comparisons or equivalents.
+
+- Upload your project on GitHub and make it visible only after the deadline.

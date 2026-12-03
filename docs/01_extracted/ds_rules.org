@@ -1,0 +1,35 @@
+#+title: Ds Rules
+#+author: Erik An
+#+email: obluda2173@gmail.com
+#+date: <2026-12-01>
+#+lastmod: <2026-12-01 16:34>
+#+options: toc:nil num:nil tags:nil
+#+startup: overview inlineimages
+
+* Rules
+
+- The student can choose which project to do among 5 options. Selecting more options is not possible. Each option has a total maximum amount of points that can be collected. Within each option the student can collect points in the following categories: /Data preparation, Data process, Data delivery, Student Extra, Essay and Presentation/. No category is mandatory.
+
+- The description of the project, options, and categories are on Moodle in Project_Assignment_DS.
+
+- Once the student chose the project, the students have to fill the table at this [[https://docs.google.com/spreadsheets/d/1DdfOErHZphWxwK8J2Yz954m96fMFLn2l/edit?usp=sharing&ouid=112320289944515187584&rtpof=true&sd=true][link]] in a way that every project is unique and personal. No groups or copies are allowed.
+
+- The students have to make a GitHub repository with all the material of their project and upload on Moodle the corresponding link by midnight of the 8th January 2027.
+
+- The students that indicated in the form that they want to pitch (90 seconds) their work can present only on the lectures of 7.01 and 8.01. An alphabetic order will be followed and switches are allowed at students' own responsibility. The deadline for uploading on Moodle the pitch material is midnight of the 6th of January 2027 for both presentation days.
+
+* Dates
+
+** Pitch material on Moodle (if pitching)
+
+DEADLINE: <2027-01-06 Wed 23:59>
+
+** Pitch lectures
+
+<2027-01-07 Thu>
+
+<2027-01-08 Fri>
+
+** GitHub repo link on Moodle
+
+DEADLINE: <2027-01-08 Fri 23:59>
