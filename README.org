@@ -1,8 +1,8 @@
-#+title: Readme
+#+title: wine_cool_nights
 #+author: Erik An
 #+email: obluda2173@gmail.com
 #+date: <2026-12-03>
-#+lastmod: <2026-12-03 15:16>
+#+lastmod: <2026-12-03 15:18>
 #+options: toc:nil num:nil tags:nil
 #+startup: overview inlineimages
 
