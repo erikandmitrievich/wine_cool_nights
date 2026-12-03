@@ -2,7 +2,7 @@
 #+author: Erik An
 #+email: obluda2173@gmail.com
 #+date: <2026-12-03>
-#+lastmod: <2026-12-03 14:47>
+#+lastmod: <2026-12-03 19:47>
 #+options: toc:nil num:nil tags:nil
 #+startup: overview inlineimages
 
@@ -94,15 +94,15 @@ Project consists of 6 parts, for which the points are gained.
 
 - [X] Google Sheet: replace Pollution row with this topic
 
-** TODO 1. Data preparation (6)
+** DONE 1. Data preparation (6)
 
-- [ ] CDS account + API key; accept ERA5 licence on dataset page (requests fail otherwise)
-- [ ] Download =reanalysis-era5-single-levels=, =2m_temperature=, all hours, 12 years
+- [X] CDS account + API key; accept ERA5 licence on dataset page (requests fail otherwise)
+- [X] Download =reanalysis-era5-single-levels=, =2m_temperature=, all hours, 12 years
   - one request per year, one box for all 3 cities: N 47.5, W -1.0, S 43.5, E 5.5
-- [ ] Nearest cell: Beaune 47.02, 4.84 | Bordeaux 44.84, -0.58 | Avignon 43.95, 4.81
-- [ ] K → °C (−273.15); UTC → Europe/Paris; daily min
-- [ ] Save =tmin_P1.csv=, =tmin_P2.csv= (date, city, tmin_c)
-- [ ] Tropical nights: count tmin_c > 20 (strict) per city-year
+- [X] Nearest cell: Beaune 47.02, 4.84 | Bordeaux 44.84, -0.58 | Avignon 43.95, 4.81
+- [X] K → °C (−273.15); UTC → Europe/Paris; daily min
+- [X] Save =tmin_2000-2005.csv=, =tmin_2020-2025.csv= (date, city, tmin_c)
+- [X] Tropical nights: count tmin_c > 20 (strict) per city-year
 
 ** TODO 2. Data process (6)
 
