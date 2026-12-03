@@ -2,7 +2,7 @@
 #+author: Erik An
 #+email: obluda2173@gmail.com
 #+date: <2026-12-03>
-#+lastmod: <2026-12-03 15:18>
+#+lastmod: <2026-12-03 20:03>
 #+options: toc:nil num:nil tags:nil
 #+startup: overview inlineimages
 
@@ -12,8 +12,10 @@ Tools for Data Science, University of Vienna, WS 2026/27. Temperature option.
 
 * Data
 
-- ERA5 hourly 2m temperature (Copernicus Climate Data Store)
+- ERA5 hourly 2m temperature, =reanalysis-era5-single-levels-timeseries= (Copernicus Climate Data Store)
 - Météo-France daily station data (validation)
+
+Contains modified Copernicus Climate Change Service information (2026).
 
 * Scope
 
@@ -34,12 +36,11 @@ Periods: 2000–2005, 2020–2025
 * Run
 
 #+begin_src sh
-pip install -r requirements.txt
-python src/download.py   # needs ~/.cdsapirc
-python src/process.py
+just setup
+just download   # needs ~/.cdsapirc
+just prepare
 uvicorn api.main:app
 #+end_src
 
 - =GET /stats?city=&period==
 - =GET /compare?city==
-
