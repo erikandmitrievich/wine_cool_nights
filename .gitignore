@@ -1,3 +1,4 @@
 .DS_Store
 archive/
 00_resources
+.venv/
