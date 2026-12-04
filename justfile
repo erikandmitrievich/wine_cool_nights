@@ -26,4 +26,4 @@ all: download prepare
 
 
 clean:
-    rm -f data/tmin_P1.csv data/tmin_P2.csv data/tropical_nights.csv
+    rm -rf data/processed

@@ -1,9 +1,10 @@
 """
 Hourly ERA5 -> daily minimum in °C (Paris time) -> tropical nights.
 
-Input:  data/raw/<city>_<period>.zip   (from download.py)
-Output: data/tmin_P1.csv, data/tmin_P2.csv   (date, city, tmin_c)
-        data/tropical_nights.csv             (city, period, year, tropical_nights)
+Input:  data/raw/<city>_<period>.zip      (from download.py)
+Output: data/processed/tmin_2000-2005.csv (date, city, tmin_c)
+        data/processed/tmin_2000-2005.csv (date, city, tmin_c)
+        data/tropical_nights.csv          (city, period, year, tropical_nights)
 """
 import zipfile
 from pathlib import Path
@@ -11,9 +12,13 @@ from pathlib import Path
 import pandas as pd
 
 RAW = Path("data/raw")
-OUT = Path("data")
+OUT = Path("data/processed")
 CITIES = ["beaune", "bordeaux", "avignon"]
-PERIODS = {"2000-2005": (2000, 2005), "2020-2025": (2020, 2025)}
+PERIODS = {
+    "2000-2005": (2000, 2005),
+    "2020-2025": (2020, 2025)
+}
+KELVIN = 273.15
 
 
 def read_raw(path):
@@ -22,9 +27,8 @@ def read_raw(path):
 
 def daily_min(city, period, first, last):
     hourly = read_raw(RAW / f"{city}_{period}.zip")
-    print(f"{city} {period}: grid point {hourly['latitude'].iloc[0]}, {hourly['longitude'].iloc[0]}")
 
-    temp_c = hourly["t2m"] - 273.15
+    temp_c = hourly["t2m"] - KELVIN
     time = pd.to_datetime(hourly["valid_time"], utc=True).dt.tz_convert("Europe/Paris")
     tmin = temp_c.groupby(time.dt.date).min()
 
@@ -37,6 +41,7 @@ def daily_min(city, period, first, last):
 
     expected = len(pd.date_range(f"{first}-01-01", f"{last}-12-31"))
     assert len(days) == expected, f"{city} {period}: {len(days)} days, expected {expected}"
+
     return days
 
 
@@ -48,7 +53,9 @@ def tropical_nights(tmin, period):
 
 
 def main():
+    OUT.mkdir(parents=True, exist_ok=True)
     all_counts = []
+
     for period, (first, last) in PERIODS.items():
         tmin = pd.concat([daily_min(city, period, first, last) for city in CITIES])
         tmin.to_csv(OUT / f"tmin_{period}.csv", index=False, date_format="%Y-%m-%d")
@@ -56,6 +63,7 @@ def main():
 
     counts = pd.concat(all_counts)
     counts.to_csv(OUT / "tropical_nights.csv", index=False)
+
     print(counts.pivot(index="year", columns="city", values="tropical_nights"))
 
 

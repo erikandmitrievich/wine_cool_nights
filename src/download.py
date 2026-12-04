@@ -6,9 +6,9 @@ from pathlib import Path
 import cdsapi
 
 CITIES = {
-    "beaune": (47.02, 4.84),
+    "beaune":   (47.02,  4.84),
     "bordeaux": (44.84, -0.58),
-    "avignon": (43.95, 4.81),
+    "avignon":  (43.95,  4.81),
 }
 
 PERIODS = {
