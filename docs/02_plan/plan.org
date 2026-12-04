@@ -2,7 +2,7 @@
 #+author: Erik An
 #+email: obluda2173@gmail.com
 #+date: <2026-12-03>
-#+lastmod: <2026-12-03 19:47>
+#+lastmod: <2026-12-04 14:43>
 #+options: toc:nil num:nil tags:nil
 #+startup: overview inlineimages
 
@@ -106,7 +106,7 @@ Project consists of 6 parts, for which the points are gained.
 
 ** TODO 2. Data process (6)
 
-- [ ] Climatology per city × period × month: mean tropical-night count; mean tmin_c on tropical nights (NaN if none)
+- [X] Climatology per city × period × month: mean tropical-night count; mean tmin_c on tropical nights (NaN if none)
 - [ ] Fig 1: tropical nights per year, bars, P1 vs P2, mark 2003 + 2022
 - [ ] Fig 2: monthly climatology, P1 vs P2, Aug–Sep shaded
 

@@ -22,6 +22,10 @@ plot:
     {{python}} src/plot.py
 
 
+process:
+    {{python}} src/process.py
+
+
 all: download prepare
 
 
