@@ -1,0 +1,73 @@
+#+title: Wine Theory
+#+author: Erik An
+#+email: obluda2173@gmail.com
+#+date: <2026-12-12>
+#+lastmod: <2026-12-12 16:36>
+#+options: toc:nil num:nil tags:nil
+#+startup: overview inlineimages
+
+* What is the actual question?
+
+"Are France's classic wine regions losing their cool nights before harvest?"
+
+This question will be answered by comparing P1 = 2000–2005 and P2 = 2020–2025, in three French wine towns: Beaune, Bordeaux, Avignon, using night-time minimum temperatures from ERA5.
+
+The project's chosen topic is temperature. That option fixes the skeleton:
+
+- ERA5 hourly 2m temperature
+- 3 cities
+- 2000-2005 vs 2020-2025
+- daily minimum temperature
+- tropical nights (tmin > 20°C)
+
+Note: required metric (tmin > 20°C) is not the most relevant one for wine.
+
+* The wine background
+
+*The hook is "warm days, cool nights".* During the day the vine photosynthesises and the berries collect sugar. At night the berry respires, and part of what it burns is malic acid. Respiration goes faster as temperature rises, meaning warm nights cost acidity, while daytime sugar keeps building. The result is grapes that are high in sugar and low in acid, which makes wine more alcoholic, flatter and "jammy". Acidity is what makes a wine taste fresh and is a big part of how well it ages.
+
+*Colour and aroma in particular.* *Anthocyanins* (the red pigments in the skin) build up better when nights are cool, and high temperature slows their production or even breaks them down (Gaiotti et al. 2018). Many aroma compounds are also kept better in cool conditions. *Phenolics* is the umbrella term for skin and seed compounds, mainly anthocyanins and tannins. Their ripening runs on its own clock, separate from sugar. Warm conditions can push sugar to "ripe" before the phenolics are, which is part of why winemakers in hot years end up with too much alcohol.
+
+*Only the last ~6 weeks matter.* The sensitive window is ripening: it starts at *véraison*, when the berries change colour and soften (late July to August), and ends at harvest. A warm night in January does nothing to the wine. That is why the plan focuses on August-September.
+
+*The Cool Night Index (CI)* is the established measure for this (Tonietto & Carbonneau 2004). It is the mean daily minimum temperature in the month before harvest, which is September in the northern hemisphere. Its classes are:
+
+-   ≤12°C :: very cool
+- 12-14°C :: cool
+- 14-18°C :: temperate
+-   >18°C :: warm
+
+*Warm nights do not automatically mean worse wine.* This should shape the conclusion. Growers adapt by picking earlier, picking at night and managing the canopy, and some recent hot vintages were rated highly (Decanter gave Bordeaux 2025 4.5/5, not yet checked). The data can show that conditions for the grapes changed. It can not show that the wine got worse.
+
+* Regions and their grapes
+
+|----------+-----------------------+--------------------------+------------------------|
+| *Town*   | *Region*              | *Grapes*                 | *Heat tolerance*       |
+|----------+-----------------------+--------------------------+------------------------|
+| Beaune   | Burgundy              | Pinot Noir (red),        | cool-climate varieties |
+|          | (Côte de Beaune)      | Chardonnay (white)       | the most sensitive     |
+|----------+-----------------------+--------------------------+------------------------|
+| Bordeaux | Bordeaux              | Cabernet Sauvignon,      | in the middle          |
+|          |                       | Merlot,                  |                        |
+|          |                       | Cabernet Franc (red);    |                        |
+|          |                       | Sauvignon Blanc,         |                        |
+|          |                       | Sémillon (white)         |                        |
+|----------+-----------------------+--------------------------+------------------------|
+| Avignon  | Southern Rhône        | Grenache-based blends    | likes heat, warm       |
+|          | (Châteauneuf-du-Pape, | with Syrah and Mourvèdre | nights are normal      |
+|          | Côtes du Rhône)       |                          | there                  |
+|----------+-----------------------+--------------------------+------------------------|
+
+Together they form a north-to-south, cool-to-warm gradient. Analytically, that means *one degree of warming matters more in Beaune than in Avignon*. Compare each city with itself rather than comparing the cities' absolute values with each other.
+
+*Harvest timing differs and is shifting.* Beaune traditionally harvested in late September: from the late Middle Ages to 1988, reds started around 27 September on average. In 2026 the Côte de Beaune picked its first whites on 8 August and its first reds on 12–13 August, and many estates started between 18 and 25 August. For Burgundy as a whole, 8 August 2026 was a new record (previous: 13 August 2022). Bordeaux picks in September. Avignon picked from 10 August (first whites) to early October (last reds) in 2025. Note: 2026 is outside P2 (2020–2025), so it illustrates the trend but is not part of the data.
+
+*Consequence for the metric.* The CI uses September because that is "the month before harvest". In Beaune, harvest now starts in August, so September is partly after harvest. A September-only CI misses the warmer August nights that actually mattered, and so understates the change in Beaune. Fix: a window of 30 days before the actual harvest start each year (optional in the plan), or name it as a limit in the essay.
+
+* Sources
+
+- Tonietto & Carbonneau 2004: Cool Night Index
+- Gaiotti et al. 2018: night temperature and colour
+- [[https://www.burgundy-report.com/2026/08/prefacing-the-2026-harvest/][Burgundy Report, Aug 2026]]: Côte de Beaune 2026 harvest dates
+- [[https://bourse.fortuneo.fr/actualites/debut-des-vendanges-en-bourgogne-un-nouveau-record-de-precocite-7947262][AFP via Fortuneo]]: Burgundy 2026 record, historical average ~27 September
+- [[https://en.chateauneuf.com/appellation-chateauneuf-du-pape/vintages/2025-2/][Châteauneuf-du-Pape federation]]: 2025 harvest dates
