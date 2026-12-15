@@ -2,7 +2,7 @@
 #+author: Erik An
 #+email: obluda2173@gmail.com
 #+date: <2026-12-03>
-#+lastmod: <2026-12-15 17:23>
+#+lastmod: <2026-12-15 18:48>
 #+options: toc:nil num:nil tags:nil
 #+startup: overview inlineimages
 
@@ -110,11 +110,11 @@ Project consists of 6 parts, for which the points are gained.
 - [X] Fig 1: tropical nights per year, bars, P1 vs P2, mark 2003 + 2022
 - [X] Fig 2: monthly climatology, P1 vs P2, Aug–Sep shaded
 
-** TODO 3. Data delivery (3)
+** DONE 3. Data delivery (3)
 
-- [ ] FastAPI =GET /stats?city=&period== → tropical nights/yr, monthly climatology, Sept Tmin + class, nights > 15°C
-- [ ] =GET /compare?city== → P2 − P1 per metric
-- [ ] GitHub private → link on Moodle → public after 08.01.2027
+- [X] FastAPI =GET /stats?city=&period== → tropical nights/yr, monthly climatology, Sept Tmin + class, nights > 15°C
+- [X] =GET /compare?city== → P2 − P1 per metric
+- [X] GitHub private → link on Moodle → public after 08.01.2027
 
 ** TODO 4. Extra (8)
 
