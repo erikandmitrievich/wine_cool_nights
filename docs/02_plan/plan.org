@@ -2,7 +2,7 @@
 #+author: Erik An
 #+email: obluda2173@gmail.com
 #+date: <2026-12-03>
-#+lastmod: <2026-12-04 14:43>
+#+lastmod: <2026-12-15 17:23>
 #+options: toc:nil num:nil tags:nil
 #+startup: overview inlineimages
 
@@ -104,11 +104,11 @@ Project consists of 6 parts, for which the points are gained.
 - [X] Save =tmin_2000-2005.csv=, =tmin_2020-2025.csv= (date, city, tmin_c)
 - [X] Tropical nights: count tmin_c > 20 (strict) per city-year
 
-** TODO 2. Data process (6)
+** DONE 2. Data process (6)
 
 - [X] Climatology per city × period × month: mean tropical-night count; mean tmin_c on tropical nights (NaN if none)
-- [ ] Fig 1: tropical nights per year, bars, P1 vs P2, mark 2003 + 2022
-- [ ] Fig 2: monthly climatology, P1 vs P2, Aug–Sep shaded
+- [X] Fig 1: tropical nights per year, bars, P1 vs P2, mark 2003 + 2022
+- [X] Fig 2: monthly climatology, P1 vs P2, Aug–Sep shaded
 
 ** TODO 3. Data delivery (3)
 
