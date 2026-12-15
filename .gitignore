@@ -2,3 +2,4 @@
 archive/
 00_resources
 .venv/
+__pycache__/

@@ -26,6 +26,10 @@ process:
     {{python}} src/process.py
 
 
+api:
+    {{python}} -m uvicorn api:app --reload --app-dir src
+
+
 all: download prepare
 
 
