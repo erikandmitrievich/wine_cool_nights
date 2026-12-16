@@ -1,0 +1,8 @@
+#+title: Overview
+#+author: Erik An
+#+email: obluda2173@gmail.com
+#+date: <2026-12-16>
+#+lastmod: <2026-12-16 13:13>
+#+options: toc:nil num:nil tags:nil
+#+startup: overview inlineimages
+
