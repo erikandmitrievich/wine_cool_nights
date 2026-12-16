@@ -1,5 +1,5 @@
 """
-Paths, cities, periods and plot colours shared by every script.
+Paths and study settings shared by the scripts.
 """
 
 from pathlib import Path
@@ -23,7 +23,6 @@ PERIODS = {
     "2020-2025": (2020, 2025),
 }
 
-KELVIN = 273.15
 TROPICAL = 20  # °C: a night with Tmin above this is a tropical night
 
 # Cool Night Index classes (Tonietto & Carbonneau 2004), by mean September Tmin.
@@ -34,24 +33,3 @@ COOL_NIGHT_CLASSES = [
     (18, "temperate nights"),
     (float("inf"), "warm nights"),
 ]
-
-#
-# PLOT
-#
-
-COLORS = {
-    "avignon": "#8f78d6",   # Provence lavender
-    "beaune": "#d29a12",    # Burgundy: Dijon mustard / the gold of its tiled roofs
-    "bordeaux": "#a3233f",  # bordeaux, the wine red named after the city
-}
-
-INK = "#191919"      # title
-INK_2 = "#666666"    # ticks, legend
-GRID = "#e7e7e7"     # hairline gridlines
-BASELINE = "#c2c2c2" # the zero line bars grow from
-GRAY = "#a6a6a6"     # an earlier period, drawn as context
-LINE = dict(linewidth=2, solid_capstyle="round", solid_joinstyle="round")
-
-
-MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
-          "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
