@@ -2,9 +2,9 @@
 Monthly climatology: mean tropical-night count and mean Tmin on tropical nights.
 """
 
-from config import PROCESSED, PERIODS
-
 import pandas as pd
+
+from config import PROCESSED, PERIODS, TROPICAL
 
 
 def main():
@@ -13,7 +13,7 @@ def main():
     for period, (first, last) in PERIODS.items():
         df = pd.read_csv(PROCESSED / f"tmin_{period}.csv", parse_dates=["date"])
         df["month"] = df["date"].dt.month
-        df["tropical"] = df["tmin_c"] > 20
+        df["tropical"] = df["tmin_c"] > TROPICAL
         df["tmin_tropical"] = df["tmin_c"].where(df["tropical"])
 
         clim = df.groupby(["city", "month"]).agg(

@@ -1,16 +1,14 @@
-from pathlib import Path
-
 import pandas as pd
 from fastapi import FastAPI, HTTPException
 
-DATA = Path("data/processed")
-PERIODS = {"2000-2005": (2000, 2005), "2020-2025": (2020, 2025)}
+from config import PROCESSED, PERIODS
+
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
           "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 app = FastAPI(title="Wine cool nights")
-tropical = pd.read_csv(DATA / "tropical_nights.csv")
-daily = {p: pd.read_csv(DATA / f"tmin_{p}.csv", parse_dates=["date"]) for p in PERIODS}
+tropical = pd.read_csv(PROCESSED / "tropical_nights.csv")
+daily = {p: pd.read_csv(PROCESSED / f"tmin_{p}.csv", parse_dates=["date"]) for p in PERIODS}
 
 
 def cool_night_class(tmin):

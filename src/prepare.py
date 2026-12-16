@@ -2,15 +2,14 @@
 Hourly ERA5 -> daily minimum in °C (Paris time) -> tropical nights.
 
 Input:  data/raw/<city>_<period>.zip      (from download.py)
-Output: data/processed/tmin_2000-2005.csv (date, city, tmin_c)
-        data/processed/tmin_2000-2005.csv (date, city, tmin_c)
-        data/tropical_nights.csv          (city, period, year, tropical_nights)
+Output: data/processed/tmin_<period>.csv     (date, city, tmin_c)
+        data/processed/tropical_nights.csv (city, period, year, tropical_nights)
 """
 import zipfile
 
-from config import RAW, PROCESSED, CITIES, PERIODS, KELVIN
-
 import pandas as pd
+
+from config import RAW, PROCESSED, CITIES, PERIODS, KELVIN, TROPICAL
 
 
 def read_raw(path):
@@ -38,7 +37,7 @@ def daily_min(city, period, first, last):
 
 
 def tropical_nights(tmin, period):
-    tmin = tmin.assign(year=tmin["date"].dt.year, tropical=tmin["tmin_c"] > 20)
+    tmin = tmin.assign(year=tmin["date"].dt.year, tropical=tmin["tmin_c"] > TROPICAL)
     counts = tmin.groupby(["city", "year"])["tropical"].sum().reset_index(name="tropical_nights")
     counts.insert(1, "period", period)
     return counts

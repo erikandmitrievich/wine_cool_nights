@@ -1,24 +1,10 @@
-from pathlib import Path
-
 import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
 from matplotlib.ticker import MaxNLocator
 import pandas as pd
 
-FIGURES = Path("figs")
-DATA = Path("data/processed")
-COLORS = {
-    "avignon": "#8f78d6",   # Provence lavender
-    "beaune": "#d29a12",    # Burgundy: Dijon mustard / the gold of its tiled roofs
-    "bordeaux": "#a3233f",  # bordeaux, the wine red named after the city
-}
+from config import FIGURES, PROCESSED, PERIODS, COLORS, INK, INK_2, GRID, BASELINE, GRAY, LINE
 
-INK = "#191919"      # title
-INK_2 = "#666666"    # ticks, legend
-GRID = "#e7e7e7"     # hairline gridlines
-BASELINE = "#c2c2c2" # the zero line bars grow from
-GRAY = "#a6a6a6"     # an earlier period, drawn as context
-LINE = dict(linewidth=2, solid_capstyle="round", solid_joinstyle="round")
 
 plt.rcParams.update({
     "font.family": "sans-serif",
@@ -53,9 +39,9 @@ def add_legend(ax, labels):
               borderpad=0, labelcolor=INK_2)
 
 
-def tropical_nights_by_period(periods=((2000, 2005), (2020, 2025))):
+def tropical_nights_by_period(periods=tuple(PERIODS.values())):
     """One panel per period, same y-axis, so the two periods compare bar for bar."""
-    df = pd.read_csv(DATA / "tropical_nights.csv")
+    df = pd.read_csv(PROCESSED / "tropical_nights.csv")
     counts = df.pivot(index="year", columns="city", values="tropical_nights")
 
     fig, axes = plt.subplots(1, len(periods), figsize=(11, 4.8), sharey=True,
@@ -77,7 +63,7 @@ def tropical_nights_by_period(periods=((2000, 2005), (2020, 2025))):
     plt.show()
 
 
-def monthly_climatology(periods=((2000, 2005), (2020, 2025)), smooth_days=7):
+def monthly_climatology(periods=tuple(PERIODS.values()), smooth_days=7):
     """Mean daily minimum temperature, one column of panels per city.
 
     Top row: the whole year by month. Bottom row: August-September by day,
@@ -85,7 +71,7 @@ def monthly_climatology(periods=((2000, 2005), (2020, 2025)), smooth_days=7):
     The earlier period is gray, the later one in the city's color.
     """
     def load(start, end):
-        daily = pd.read_csv(DATA / f"tmin_{start}-{end}.csv", parse_dates=["date"])
+        daily = pd.read_csv(PROCESSED / f"tmin_{start}-{end}.csv", parse_dates=["date"])
         # Map every date onto one leap year (2000), so the same calendar day from
         # different years shares one x position (29 Feb included).
         daily["day"] = pd.to_datetime("2000-" + daily["date"].dt.strftime("%m-%d"))

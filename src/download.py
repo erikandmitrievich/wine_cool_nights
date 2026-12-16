@@ -2,19 +2,21 @@
 Download ERA5 hourly 2m temperature for 3 cities and 2 periods.
 """
 
-from config import PROCESSED, CITIES, PERIODS
-
 import cdsapi
+
+from config import RAW, CITIES, PERIODS
 
 
 def main():
-    PROCESSED.mkdir(parents=True, exist_ok=True)
+    RAW.mkdir(parents=True, exist_ok=True)
 
     client = cdsapi.Client()
 
     for city, (lat, lon) in CITIES.items():
-        for period, dates in PERIODS.items():
-            target = PROCESSED / f"{city}_{period}.zip"
+        for period, (start, end) in PERIODS.items():
+            # start a day early: Paris midnight is 23:00 UTC the day before
+            date = f"{start - 1}-12-31/{end}-12-31"
+            target = RAW / f"{city}_{period}.zip"
 
             if target.exists():
                 print("already have", target)
@@ -25,7 +27,7 @@ def main():
                 {
                     "variable": ["2m_temperature"],
                     "location": {"latitude": lat, "longitude": lon},
-                    "date": [dates],
+                    "date": [date],
                     "data_format": "csv",
                 },
                 str(target),
