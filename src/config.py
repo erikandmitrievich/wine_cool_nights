@@ -1,3 +1,7 @@
+"""
+Paths, cities, periods and plot colours shared by every script.
+"""
+
 from pathlib import Path
 
 
@@ -37,3 +41,7 @@ GRID = "#e7e7e7"     # hairline gridlines
 BASELINE = "#c2c2c2" # the zero line bars grow from
 GRAY = "#a6a6a6"     # an earlier period, drawn as context
 LINE = dict(linewidth=2, solid_capstyle="round", solid_joinstyle="round")
+
+
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+          "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]

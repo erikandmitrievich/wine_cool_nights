@@ -1,5 +1,7 @@
 """
-Download ERA5 hourly 2m temperature for 3 cities and 2 periods.
+Download hourly ERA5 2 m temperature for each city and period.
+
+Output: data/raw/<city>_<period>.zip
 """
 
 import cdsapi
@@ -8,6 +10,10 @@ from config import RAW, CITIES, PERIODS
 
 
 def main():
+    """
+    Download one file per city and period, skipping files that already exist.
+    """
+
     RAW.mkdir(parents=True, exist_ok=True)
 
     client = cdsapi.Client()

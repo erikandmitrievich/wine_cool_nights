@@ -1,18 +1,25 @@
+"""
+Small web API that serves night-temperature statistics per city and period.
+"""
+
 import pandas as pd
 from fastapi import FastAPI, HTTPException
 
-from config import PROCESSED, PERIODS
+from config import PROCESSED, PERIODS, MONTHS
 
-MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
-          "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 app = FastAPI(title="Wine cool nights")
 tropical = pd.read_csv(PROCESSED / "tropical_nights.csv")
 daily = {p: pd.read_csv(PROCESSED / f"tmin_{p}.csv", parse_dates=["date"]) for p in PERIODS}
 
 
-def cool_night_class(tmin):
-    """Cool Night Index class (Tonietto & Carbonneau 2004), from mean September Tmin."""
+def cool_night_class(tmin):  # TODO: rewrite this to config
+    """
+    Return the Cool Night Index class for a mean September Tmin in °C.
+
+    Classes from Tonietto & Carbonneau (2004).
+    """
+
     if tmin <= 12:
         return "very cool nights"
     if tmin <= 14:
@@ -23,6 +30,10 @@ def cool_night_class(tmin):
 
 
 def metrics(city, period):
+    """
+    Return the night-temperature statistics of one city for one period.
+    """
+
     if period not in PERIODS:
         raise HTTPException(404, f"period must be one of {list(PERIODS)}")
     city = city.lower()
@@ -50,11 +61,19 @@ def metrics(city, period):
 
 @app.get("/stats")
 def stats(city: str, period: str):
+    """
+    Return the statistics of a city for one period.
+    """
+
     return {"city": city.lower(), "period": period, **metrics(city, period)}
 
 
 @app.get("/compare")
 def compare(city: str):
+    """
+    Return how a city's statistics changed from the first period to the second.
+    """
+
     old, new = (metrics(city, p) for p in PERIODS)
     numbers = ["tropical_nights_mean", "sept_tmin_c", "sept_nights_above_15c_per_year"]
     return {

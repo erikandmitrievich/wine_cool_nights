@@ -1,10 +1,11 @@
 """
-Hourly ERA5 -> daily minimum in °C (Paris time) -> tropical nights.
+Turn hourly ERA5 temperature into daily minima and yearly tropical-night counts.
 
-Input:  data/raw/<city>_<period>.zip      (from download.py)
+Input:  data/raw/<city>_<period>.zip
 Output: data/processed/tmin_<period>.csv     (date, city, tmin_c)
-        data/processed/tropical_nights.csv (city, period, year, tropical_nights)
+        data/processed/tropical_nights.csv   (city, period, year, tropical_nights)
 """
+
 import zipfile
 
 import pandas as pd
@@ -13,10 +14,20 @@ from config import RAW, PROCESSED, CITIES, PERIODS, KELVIN, TROPICAL
 
 
 def read_raw(path):
+    """
+    Read a downloaded ERA5 file, whether it is zipped or plain CSV.
+    """
+
     return pd.read_csv(path, compression="zip" if zipfile.is_zipfile(path) else None)
 
 
 def daily_min(city, period, first, last):
+    """
+    Return the daily minimum temperature in °C (Paris time) for years first to last.
+
+    Fails if any day is missing.
+    """
+
     hourly = read_raw(RAW / f"{city}_{period}.zip")
 
     temp_c = hourly["t2m"] - KELVIN
@@ -37,6 +48,10 @@ def daily_min(city, period, first, last):
 
 
 def tropical_nights(tmin, period):
+    """
+    Count nights per city and year with a minimum above TROPICAL °C.
+    """
+
     tmin = tmin.assign(year=tmin["date"].dt.year, tropical=tmin["tmin_c"] > TROPICAL)
     counts = tmin.groupby(["city", "year"])["tropical"].sum().reset_index(name="tropical_nights")
     counts.insert(1, "period", period)
@@ -44,6 +59,10 @@ def tropical_nights(tmin, period):
 
 
 def main():
+    """
+    Write the daily minima and the tropical-night counts for every period.
+    """
+
     PROCESSED.mkdir(parents=True, exist_ok=True)
     all_counts = []
 
