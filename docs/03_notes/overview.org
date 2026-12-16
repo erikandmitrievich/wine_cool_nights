@@ -2,7 +2,14 @@
 #+author: Erik An
 #+email: obluda2173@gmail.com
 #+date: <2026-12-16>
-#+lastmod: <2026-12-16 13:13>
+#+lastmod: <2026-12-16 13:28>
 #+options: toc:nil num:nil tags:nil
 #+startup: overview inlineimages
 
+* Plan
+
+config -> download -> prepare -> process -> plot
+
+** config
+
+File that stores configuration (paths, cities names and locations, periods, other data) shared across download -> prepare -> process -> plot

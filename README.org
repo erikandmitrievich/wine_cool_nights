@@ -31,7 +31,7 @@ Periods: 2000–2005, 2020–2025
 
 - Tropical nights: daily minimum > 20 °C
 - Cool Night Index: mean daily minimum in September
-- Nights > 15 °C in August–September
+- Nights > 15 °C in September
 
 * Run
 
@@ -39,7 +39,7 @@ Periods: 2000–2005, 2020–2025
 just setup
 just download   # needs ~/.cdsapirc
 just prepare
-uvicorn api.main:app
+just api
 #+end_src
 
 - =GET /stats?city=&period==
