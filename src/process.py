@@ -1,22 +1,17 @@
 """
 Monthly climatology: mean tropical-night count and mean Tmin on tropical nights.
 """
-from pathlib import Path
+
+from config import PROCESSED, PERIODS
 
 import pandas as pd
-
-DATA = Path("data/processed")
-PERIODS = {
-    "2000-2005": (2000, 2005),
-    "2020-2025": (2020, 2025),
-}
 
 
 def main():
     results = []
 
     for period, (first, last) in PERIODS.items():
-        df = pd.read_csv(DATA / f"tmin_{period}.csv", parse_dates=["date"])
+        df = pd.read_csv(PROCESSED / f"tmin_{period}.csv", parse_dates=["date"])
         df["month"] = df["date"].dt.month
         df["tropical"] = df["tmin_c"] > 20
         df["tmin_tropical"] = df["tmin_c"].where(df["tropical"])
@@ -31,7 +26,7 @@ def main():
         results.append(clim)
 
     climatology = pd.concat(results).round(2)
-    climatology.to_csv(DATA / "climatology.csv", index=False)
+    climatology.to_csv(PROCESSED / "climatology.csv", index=False)
 
 
 if __name__ == "__main__":

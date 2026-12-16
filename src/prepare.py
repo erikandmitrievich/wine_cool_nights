@@ -7,18 +7,10 @@ Output: data/processed/tmin_2000-2005.csv (date, city, tmin_c)
         data/tropical_nights.csv          (city, period, year, tropical_nights)
 """
 import zipfile
-from pathlib import Path
+
+from config import RAW, PROCESSED, CITIES, PERIODS, KELVIN
 
 import pandas as pd
-
-RAW = Path("data/raw")
-OUT = Path("data/processed")
-CITIES = ["beaune", "bordeaux", "avignon"]
-PERIODS = {
-    "2000-2005": (2000, 2005),
-    "2020-2025": (2020, 2025)
-}
-KELVIN = 273.15
 
 
 def read_raw(path):
@@ -53,16 +45,16 @@ def tropical_nights(tmin, period):
 
 
 def main():
-    OUT.mkdir(parents=True, exist_ok=True)
+    PROCESSED.mkdir(parents=True, exist_ok=True)
     all_counts = []
 
     for period, (first, last) in PERIODS.items():
         tmin = pd.concat([daily_min(city, period, first, last) for city in CITIES])
-        tmin.to_csv(OUT / f"tmin_{period}.csv", index=False, date_format="%Y-%m-%d")
+        tmin.to_csv(PROCESSED / f"tmin_{period}.csv", index=False, date_format="%Y-%m-%d")
         all_counts.append(tropical_nights(tmin, period))
 
     counts = pd.concat(all_counts)
-    counts.to_csv(OUT / "tropical_nights.csv", index=False)
+    counts.to_csv(PROCESSED / "tropical_nights.csv", index=False)
 
     print(counts.pivot(index="year", columns="city", values="tropical_nights"))
 
