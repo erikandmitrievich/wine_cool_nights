@@ -2,10 +2,15 @@
 Small web API that serves night-temperature statistics per city and period.
 """
 
+from calendar import month_abbr
+
 import pandas as pd
 from fastapi import FastAPI, HTTPException
 
-from config import PROCESSED, PERIODS, MONTHS, COOL_NIGHT_CLASSES
+from config import PROCESSED, PERIODS, COOL_NIGHT_CLASSES
+
+
+MONTHS = list(month_abbr)[1:]  # Jan ... Dec
 
 
 app = FastAPI(title="Wine cool nights")

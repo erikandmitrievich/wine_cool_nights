@@ -10,7 +10,10 @@ import zipfile
 
 import pandas as pd
 
-from config import RAW, PROCESSED, CITIES, PERIODS, KELVIN, TROPICAL
+from config import RAW, PROCESSED, CITIES, PERIODS, TROPICAL
+
+
+KELVIN = 273.15
 
 
 def read_raw(path):
