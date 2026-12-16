@@ -10,11 +10,12 @@ RAW = ROOT / "data" / "raw"
 PROCESSED = ROOT / "data" / "processed"
 FIGURES = ROOT / "figs"
 
+# Warmest to coolest; plots draw the cities in this order.
 CITIES = {
     # "name":   (lat,     lon),
-    "beaune":   (47.02,  4.84),
-    "bordeaux": (44.84, -0.58),
     "avignon":  (43.95,  4.81),
+    "bordeaux": (44.84, -0.58),
+    "beaune":   (47.02,  4.84),
 }
 
 PERIODS = {

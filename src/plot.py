@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 from matplotlib.ticker import MaxNLocator
 import pandas as pd
 
-from config import FIGURES, PROCESSED, PERIODS, COLORS, INK, INK_2, GRID, BASELINE, GRAY, LINE
+from config import FIGURES, PROCESSED, CITIES, PERIODS, COLORS, INK, INK_2, GRID, BASELINE, GRAY, LINE
 
 
 plt.rcParams.update({
@@ -42,7 +42,7 @@ def add_legend(ax, labels):
 def tropical_nights_by_period(periods=tuple(PERIODS.values())):
     """One panel per period, same y-axis, so the two periods compare bar for bar."""
     df = pd.read_csv(PROCESSED / "tropical_nights.csv")
-    counts = df.pivot(index="year", columns="city", values="tropical_nights")
+    counts = df.pivot(index="year", columns="city", values="tropical_nights")[list(CITIES)]
 
     fig, axes = plt.subplots(1, len(periods), figsize=(11, 4.8), sharey=True,
                              layout="constrained")
@@ -90,7 +90,7 @@ def monthly_climatology(periods=tuple(PERIODS.values()), smooth_days=7):
 
     (old_start, old_end), (new_start, new_end) = periods
     old, new = load(old_start, old_end), load(new_start, new_end)
-    cities = sorted(new["city"].unique())
+    cities = list(CITIES)
 
     fig = plt.figure(figsize=(12, 8.6), layout="constrained")
     top, bottom = fig.subfigures(2, 1, hspace=0.06)
