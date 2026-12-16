@@ -2,7 +2,7 @@
 #+author: Erik An
 #+email: obluda2173@gmail.com
 #+date: <2026-12-16>
-#+lastmod: <2026-12-16 18:34>
+#+lastmod: <2026-12-16 18:46>
 #+options: toc:nil num:nil tags:nil
 #+startup: overview inlineimages
 
@@ -79,6 +79,8 @@ Bordeaux and Beaune barely moved, and 2003 alone inflates the early period (see 
 - Harvest dates are the "ban des vendanges", the official earliest start of picking per region, not the dates growers actually picked. The moving window therefore ends at the start of harvest; for growers who picked later, it sits a few days to weeks too early. Since both periods use the same kind of date, this shifts both periods alike and should not drive the difference between them.
 
 - 2003 had an anomaly high temperature which corrupts the global pattern.
+
+- Harvest dates for white and red wine differs. Red grapes harvest is chosen, because colour is part of "why cool nights matter".
 
 * Answer
 
