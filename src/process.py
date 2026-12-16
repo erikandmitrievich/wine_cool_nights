@@ -1,39 +1,73 @@
 """
-Compute the monthly climatology of tropical nights for each city and period.
+Compute monthly climatology and cool-night metrics from daily Tmin.
 
 Input:  data/processed/tmin_<period>.csv
 Output: data/processed/climatology.csv   (city, period, month, tropical_nights, tmin_tropical)
+        data/processed/cool_nights.csv   (city, period, year, window, tmin_mean)
 """
 
 import pandas as pd
 
-from config import PROCESSED, PERIODS, TROPICAL
+from config import PROCESSED, PERIODS, TROPICAL, CITIES
+
+
+def load_tmin(period):
+    """
+    Return the daily Tmin of one period.
+    """
+
+    return pd.read_csv(PROCESSED / f"tmin_{period}.csv", parse_dates=["date"])
+
+
+def climatology(tmin, period, years):
+    """
+    Return the mean number of tropical nights per month and their mean Tmin.
+    """
+
+    df = tmin.assign(month=tmin["date"].dt.month, tropical=tmin["tmin_c"] > TROPICAL)
+    df["tmin_tropical"] = df["tmin_c"].where(df["tropical"])
+
+    clim = df.groupby(["city", "month"]).agg(
+        tropical_nights=("tropical", "sum"),
+        tmin_tropical=("tmin_tropical", "mean"),
+    ).reset_index()
+
+    clim["tropical_nights"] = clim["tropical_nights"] / years
+    clim.insert(1, "period", period)
+    return clim
+
+
+def cool_nights(tmin, ends, days=30):
+    """
+    Return the mean Tmin over the `days` days ending on each end date.
+
+    Input:  ends with columns city, year, end
+    """
+
+    df = tmin.merge(ends, on="city")
+    df = df[(df["date"] > df["end"] - pd.Timedelta(days=days)) & (df["date"] <= df["end"])]
+    return df.groupby(["city", "year"])["tmin_c"].mean().reset_index(name="tmin_mean")
 
 
 def main():
     """
-    Write the mean number of tropical nights per month and their mean Tmin.
+    Write the climatology and the cool-night metrics for every period.
     """
 
-    results = []
+    clims, cools = [], []
 
     for period, (first, last) in PERIODS.items():
-        df = pd.read_csv(PROCESSED / f"tmin_{period}.csv", parse_dates=["date"])
-        df["month"] = df["date"].dt.month
-        df["tropical"] = df["tmin_c"] > TROPICAL
-        df["tmin_tropical"] = df["tmin_c"].where(df["tropical"])
+        tmin = load_tmin(period)
+        clims.append(climatology(tmin, period, last - first + 1))
+        years = range(first, last + 1)
+        ends = pd.DataFrame(
+            [(city, y, pd.Timestamp(y, 9, 30)) for city in CITIES for y in years],
+            columns=["city", "year", "end"],
+        )
+        cools.append(cool_nights(tmin, ends).assign(period=period, window="september"))
 
-        clim = df.groupby(["city", "month"]).agg(
-            tropical_nights=("tropical", "sum"),
-            tmin_tropical=("tmin_tropical", "mean"),
-        ).reset_index()
-
-        clim["tropical_nights"] = clim["tropical_nights"] / (last - first + 1)
-        clim.insert(1, "period", period)
-        results.append(clim)
-
-    climatology = pd.concat(results).round(2)
-    climatology.to_csv(PROCESSED / "climatology.csv", index=False)
+    pd.concat(clims).round(2).to_csv(PROCESSED / "climatology.csv", index=False)
+    pd.concat(cools).round(2).to_csv(PROCESSED / "cool_nights.csv", index=False)
 
 
 if __name__ == "__main__":
