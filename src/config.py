@@ -26,6 +26,15 @@ PERIODS = {
 KELVIN = 273.15
 TROPICAL = 20  # °C: a night with Tmin above this is a tropical night
 
+# Cool Night Index classes (Tonietto & Carbonneau 2004), by mean September Tmin.
+# (upper bound in °C, inclusive; class), checked in order.
+COOL_NIGHT_CLASSES = [
+    (12, "very cool nights"),
+    (14, "cool nights"),
+    (18, "temperate nights"),
+    (float("inf"), "warm nights"),
+]
+
 #
 # PLOT
 #

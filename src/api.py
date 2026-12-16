@@ -5,7 +5,7 @@ Small web API that serves night-temperature statistics per city and period.
 import pandas as pd
 from fastapi import FastAPI, HTTPException
 
-from config import PROCESSED, PERIODS, MONTHS
+from config import PROCESSED, PERIODS, MONTHS, COOL_NIGHT_CLASSES
 
 
 app = FastAPI(title="Wine cool nights")
@@ -13,20 +13,13 @@ tropical = pd.read_csv(PROCESSED / "tropical_nights.csv")
 daily = {p: pd.read_csv(PROCESSED / f"tmin_{p}.csv", parse_dates=["date"]) for p in PERIODS}
 
 
-def cool_night_class(tmin):  # TODO: rewrite this to config
+def cool_night_class(tmin):
     """
     Return the Cool Night Index class for a mean September Tmin in °C.
 
-    Classes from Tonietto & Carbonneau (2004).
+    Class bounds live in config.COOL_NIGHT_CLASSES.
     """
-
-    if tmin <= 12:
-        return "very cool nights"
-    if tmin <= 14:
-        return "cool nights"
-    if tmin <= 18:
-        return "temperate nights"
-    return "warm nights"
+    return next(name for upper, name in COOL_NIGHT_CLASSES if tmin <= upper)
 
 
 def metrics(city, period):
