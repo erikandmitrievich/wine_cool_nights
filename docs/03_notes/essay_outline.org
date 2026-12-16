@@ -1,0 +1,87 @@
+#+title: Essay Outline
+#+author: Erik An
+#+email: obluda2173@gmail.com
+#+date: <2026-12-16>
+#+lastmod: <2026-12-16 18:34>
+#+options: toc:nil num:nil tags:nil
+#+startup: overview inlineimages
+
+* Question
+
+Are France's classic wine regions losing their cool nights before harvest?
+
+Cool nights directly form the properties of the wine. Specifically, cool nights preserves acidity and builds colour and aroma.
+
+* Data + method
+
+** Config
+
+- Regions: Burgundy, Bordeaux, Southern Rhône
+
+- Cities: Beaune, Bordeaux, Avignon
+
+- Research uses two types of metric: cool nights and tropical nights.
+
+  - Cool night Index: a mean minimum temperature of a harvest month (fixed and moving).
+
+  - Tropical nights: > 20°c
+
+** Methods
+
+Harvest windows:
+
+- Fixed window (September): "Have September nights warmed?" Clean and repeatable.
+
+- Moving window (30 days before each year's harvest): "Have the nights the grapes actually ripen in warmed?" More relevant to wine.
+
+** Cool nights
+
+- Data are filtered to only a month before harvest (it mainly affects the wine).
+
+[will be split to fixed and moving windows]
+
+** Tropical nights
+
+- Research compares the amount of tropical nights (also during a month before harvest).
+
+NOTE: tropical nights are not directly relevant to the main question, and would matter only after a "cool night find out".
+
+[will be split to fixed and moving windows]
+
+* Results
+
+** Cool nights
+
+[TODO]
+
+** Tropical nights
+
+Results show varying growth of the count of tropical nights:
+
+#+begin_export ascii
+Avignon: 28.2 → 34.2
+Bordeaux: 7.5 →  8.2
+Beaune:   2.7 →  2.8
+#+end_export
+
+Bordeaux and Beaune barely moved, and 2003 alone inflates the early period (see Limits).
+
+*** TODO
+
+- [ ] See in percentage how much did 2003 affect the results.
+
+* Limits
+
+- Harvest differs from region to region. Moreover, it also differs from year to year as farmers adjust their techniques to the changing climate. Meaning, research should also rely on external data of harvest dates per region.
+
+- There is only 2000–2005 open grape-harvest-date database of Daux et al. 2012. Meaning 2020-2025 should be collected by hand. (18 entries)
+
+- Harvest dates are the "ban des vendanges", the official earliest start of picking per region, not the dates growers actually picked. The moving window therefore ends at the start of harvest; for growers who picked later, it sits a few days to weeks too early. Since both periods use the same kind of date, this shifts both periods alike and should not drive the difference between them.
+
+- 2003 had an anomaly high temperature which corrupts the global pattern.
+
+* Answer
+
+[TODO]
+
+This does not directly imply that wine is worse now.
