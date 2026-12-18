@@ -62,6 +62,9 @@ def cool_nights(tmin, ends, days=30):
 def main():
     """
     Write the climatology and both cool-night windows for every period.
+
+    The pre-harvest window needs a harvest date for every city and year, so it
+    is left out of the long timeline.
     """
 
     harvest = load_harvest()
@@ -78,7 +81,11 @@ def main():
         )
         cools.append(cool_nights(tmin, september).assign(period=period, window="september"))
 
+        # pre-harvest only when every city has a harvest date for every year
         ends = harvest[harvest["year"].isin(years)]
+        if len(ends) < len(CITIES) * len(years):
+            print(f"{period}: harvest dates missing, pre-harvest window skipped")
+            continue
         moving = cool_nights(tmin, ends).merge(ends[["city", "year", "kind"]], on=["city", "year"])
         cools.append(moving.assign(period=period, window="pre_harvest"))
 

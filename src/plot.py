@@ -3,12 +3,15 @@ Draw the project figures.
 
 Input:  data/processed/tropical_nights.csv
         data/processed/tmin_<period>.csv
+        data/processed/cool_nights.csv
 Output: figs/tropical_nights_by_period.png
         figs/monthly_climatology.png
+        figs/cool_nights_by_year.png
 """
 
 import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
 import pandas as pd
 
 from config import FIGURES, PROCESSED, CITIES, PERIODS
@@ -43,6 +46,8 @@ def tropical_nights_by_period():
     for ax, (first, last) in zip(axes, PERIODS.values()):
         part = counts.reindex(range(first, last + 1))  # a missing year stays a gap
         part.plot.bar(ax=ax, color=COLORS, width=0.8, rot=0, legend=False)
+        step = 1 if len(part) <= 10 else 5  # long periods: label every 5th year
+        ax.set_xticks(range(0, len(part), step), part.index[::step])
         ax.set_title(f"{first}–{last}")
         ax.set_xlabel("")
         ax.grid(axis="y")
@@ -112,14 +117,62 @@ def monthly_climatology(smooth_days=7):
     plt.close(fig)
 
 
+def cool_nights_by_year():
+    """
+    Plot each year's mean Tmin per city for both windows, with each period's mean.
+
+    September is drawn faded, the 30 days before harvest in full colour.
+    The periods sit side by side with a small gap, so the years between them
+    take no space. A window with no data (pre-harvest in the long timeline)
+    is left out.
+    """
+
+    df = pd.read_csv(PROCESSED / "cool_nights.csv")
+    windows = {"pre_harvest": ("30 days before harvest", 1), "september": ("September", 0.4)}
+    windows = {w: style for w, style in windows.items() if w in set(df["window"])}
+
+    # x position of each year: periods one after another, two empty slots between them
+    x = {}
+    for gap, (first, last) in enumerate(PERIODS.values()):
+        for year in range(first, last + 1):
+            x[year] = len(x) + 2 * gap
+
+    fig, axes = plt.subplots(1, len(CITIES), figsize=(12, 4.5), sharey=True, layout="constrained")
+    for ax, city in zip(axes, CITIES):
+        for window, (label, alpha) in windows.items():
+            for first, last in PERIODS.values():
+                part = df[(df["city"] == city) & (df["window"] == window)
+                          & df["year"].between(first, last)]
+                ax.plot(part["year"].map(x), part["tmin_mean"], "o-", color=COLORS[city],
+                        alpha=alpha, linewidth=1.5, markersize=4)
+                ax.hlines(part["tmin_mean"].mean(), x[first], x[last], color=COLORS[city],
+                          alpha=alpha, linestyle="--", linewidth=1.5)
+        ax.set_title(city.title())
+        ax.set_xticks([(x[first] + x[last]) / 2 for first, last in PERIODS.values()],
+                      [f"{first}–{last}" for first, last in PERIODS.values()])
+        ax.set_xticks(list(x.values()), minor=True)  # one small tick per year
+        ax.tick_params(axis="x", length=0)
+        ax.grid(axis="y")
+        ax.yaxis.set_major_formatter("{x:g} °C")
+
+    handles = [Line2D([], [], color="0.3", marker="o", markersize=4, alpha=alpha, label=label)
+               for label, alpha in windows.values()]
+    handles.append(Line2D([], [], color="0.3", linestyle="--", label="period mean"))
+    fig.legend(handles=handles, loc="outside upper right", ncol=len(handles), frameon=False)
+    fig.suptitle("Mean minimum temperature per year", x=0.01, ha="left", fontweight="bold")
+    fig.savefig(FIGURES / "cool_nights_by_year.png")
+    plt.close(fig)
+
+
 def main():
     """
     Draw and save every figure.
     """
 
-    FIGURES.mkdir(exist_ok=True)
+    FIGURES.mkdir(parents=True, exist_ok=True)
     tropical_nights_by_period()
     monthly_climatology()
+    cool_nights_by_year()
 
 
 if __name__ == "__main__":
