@@ -1,16 +1,16 @@
-region,year,days_after_aug31,date,kind,precision,note,source
-burgundy,2000,11.2,2000-09-11,regional_composite,day,"Regional composite, days after 31 Aug rounded",Daux et al. 2012 (NOAA europe2012ghd.txt)
-burgundy,2001,20.1,2001-09-20,regional_composite,day,"Regional composite, days after 31 Aug rounded",Daux et al. 2012 (NOAA europe2012ghd.txt)
-burgundy,2002,16.2,2002-09-16,regional_composite,day,"Regional composite, days after 31 Aug rounded",Daux et al. 2012 (NOAA europe2012ghd.txt)
-burgundy,2003,-10.1,2003-08-21,regional_composite,day,"Regional composite, days after 31 Aug rounded",Daux et al. 2012 (NOAA europe2012ghd.txt)
-burgundy,2004,21.5,2004-09-22,regional_composite,day,"Regional composite, days after 31 Aug rounded",Daux et al. 2012 (NOAA europe2012ghd.txt)
-burgundy,2005,13.5,2005-09-14,regional_composite,day,"Regional composite, days after 31 Aug rounded",Daux et al. 2012 (NOAA europe2012ghd.txt)
-burgundy,2020,,2020-08-30,earliest_start_region,approx,"Region-wide earliest start cited as previous record; conflicts with other reports, low confidence",https://www.vinabox.fr/actu/vendanges-millesimes/dates-vendanges-2026-calendrier-region/
-burgundy,2021,,2021-09-15,expected_start,approx,"Cote de Beaune expected to start by Wed 15 Sep (forecast, not confirmed)",https://blog.le-bourguignon.fr/millesime-2021-les-vendanges-ont-commence/
-burgundy,2022,,2022-08-29,bulk_start,day,"Bulk of harvest from 29 Aug in Cote chalonnaise, Cote de Beaune, Cote de Nuits; colour not given",https://blog.le-bourguignon.fr/vendanges-2022-commence-en-bourgogne/
-burgundy,2023,,2023-09-11,red_start,week,BIVB: pinot noir around the second week of September; whole region,https://www.vitabourgogne.com/wp-content/uploads/2023/10/23-10-10-CP_Vendanges-2023-en-Bourgogne_du-soleil-et-des-raisins.pdf
-burgundy,2024,,2024-09-16,single_estate,day,One Beaune domaine starting 16 Sep; no region-wide date found,https://www.burgundy-report.com/2024/09/its-time-the-2024-harvest/
-burgundy,2025,,2025-08-27,red_start,approx,"Cote de Beaune: Chardonnay around 23-25 Aug, Pinot Noir around 27-28 Aug",https://www.portail-vins.com/millesime-bourgogne-vendanges-precoces-domaines/
+city,year,days_after_aug31,date,kind,precision,note,source
+beaune,2000,11.2,2000-09-11,regional_composite,day,"Regional composite, days after 31 Aug rounded",Daux et al. 2012 (NOAA europe2012ghd.txt)
+beaune,2001,20.1,2001-09-20,regional_composite,day,"Regional composite, days after 31 Aug rounded",Daux et al. 2012 (NOAA europe2012ghd.txt)
+beaune,2002,16.2,2002-09-16,regional_composite,day,"Regional composite, days after 31 Aug rounded",Daux et al. 2012 (NOAA europe2012ghd.txt)
+beaune,2003,-10.1,2003-08-21,regional_composite,day,"Regional composite, days after 31 Aug rounded",Daux et al. 2012 (NOAA europe2012ghd.txt)
+beaune,2004,21.5,2004-09-22,regional_composite,day,"Regional composite, days after 31 Aug rounded",Daux et al. 2012 (NOAA europe2012ghd.txt)
+beaune,2005,13.5,2005-09-14,regional_composite,day,"Regional composite, days after 31 Aug rounded",Daux et al. 2012 (NOAA europe2012ghd.txt)
+beaune,2020,,2020-08-30,earliest_start_region,approx,"Region-wide earliest start cited as previous record; conflicts with other reports, low confidence",https://www.vinabox.fr/actu/vendanges-millesimes/dates-vendanges-2026-calendrier-region/
+beaune,2021,,2021-09-15,expected_start,approx,"Cote de Beaune expected to start by Wed 15 Sep (forecast, not confirmed)",https://blog.le-bourguignon.fr/millesime-2021-les-vendanges-ont-commence/
+beaune,2022,,2022-08-29,bulk_start,day,"Bulk of harvest from 29 Aug in Cote chalonnaise, Cote de Beaune, Cote de Nuits; colour not given",https://blog.le-bourguignon.fr/vendanges-2022-commence-en-bourgogne/
+beaune,2023,,2023-09-11,red_start,week,BIVB: pinot noir around the second week of September; whole region,https://www.vitabourgogne.com/wp-content/uploads/2023/10/23-10-10-CP_Vendanges-2023-en-Bourgogne_du-soleil-et-des-raisins.pdf
+beaune,2024,,2024-09-16,single_estate,day,One Beaune domaine starting 16 Sep; no region-wide date found,https://www.burgundy-report.com/2024/09/its-time-the-2024-harvest/
+beaune,2025,,2025-08-27,red_start,approx,"Cote de Beaune: Chardonnay around 23-25 Aug, Pinot Noir around 27-28 Aug",https://www.portail-vins.com/millesime-bourgogne-vendanges-precoces-domaines/
 bordeaux,2000,15.7,2000-09-16,regional_composite,day,"Regional composite, days after 31 Aug rounded",Daux et al. 2012 (NOAA europe2012ghd.txt)
 bordeaux,2001,18.7,2001-09-19,regional_composite,day,"Regional composite, days after 31 Aug rounded",Daux et al. 2012 (NOAA europe2012ghd.txt)
 bordeaux,2002,26.7,2002-09-27,regional_composite,day,"Regional composite, days after 31 Aug rounded",Daux et al. 2012 (NOAA europe2012ghd.txt)
@@ -23,15 +23,15 @@ bordeaux,2022,,2022-08-17,white_start,day,Whites and cremant; derived from 2023 
 bordeaux,2023,,2023-09-15,red_start,approx,Reds around mid-September starting with Merlot; whites from 16 Aug,https://www.gcvb.fr/fr/evenements/1667-nouvelles-des-vendanges-a-bordeaux-en-2023
 bordeaux,2024,,2024-09-18,red_start,day,"ISVV: Merlot harvest began 18 Sep (early plots, young vines); first Sauvignon Blanc 20 Aug",https://ugcb.net/app/uploads/2025/04/Note-du-millesime-2024-ISVV_EN.pdf
 bordeaux,2025,,2025-09-01,red_start,approx,Reds from the start of September; dry whites in August; Pomerol Merlot photo dated 4 Sep,https://gavinquinney.com/2026/04/02/bordeaux-2025-weather-and-crop-report/
-southern_rhone,2000,8.9,2000-09-09,regional_composite,day,"Regional composite, days after 31 Aug rounded",Daux et al. 2012 (NOAA europe2012ghd.txt)
-southern_rhone,2001,7.9,2001-09-08,regional_composite,day,"Regional composite, days after 31 Aug rounded",Daux et al. 2012 (NOAA europe2012ghd.txt)
-southern_rhone,2002,10.9,2002-09-11,regional_composite,day,"Regional composite, days after 31 Aug rounded",Daux et al. 2012 (NOAA europe2012ghd.txt)
-southern_rhone,2003,0.0,2003-08-31,regional_composite,day,"Regional composite, days after 31 Aug rounded",Daux et al. 2012 (NOAA europe2012ghd.txt)
-southern_rhone,2004,12.9,2004-09-13,regional_composite,day,"Regional composite, days after 31 Aug rounded",Daux et al. 2012 (NOAA europe2012ghd.txt)
-southern_rhone,2005,9.9,2005-09-10,regional_composite,day,"Regional composite, days after 31 Aug rounded",Daux et al. 2012 (NOAA europe2012ghd.txt)
-southern_rhone,2020,,2020-08-25,single_estate,day,Whites at Chateau Maucoil (Chateauneuf-du-Pape); another domaine started 3 Sep,https://www.musee-boissons.com/pages/za_chateauneuf_pape.html
-southern_rhone,2021,,2021-09-10,official_opening,day,Official opening of the Chateauneuf-du-Pape harvest proclaimed Fri 10 Sep; some domaines picked whites from 2 Sep,https://www.musee-boissons.com/pages/za_chateauneuf_pape.html
-southern_rhone,2022,,2022-08-23,red_start,day,First Syrah from 23 Aug; some whites from 17 Aug (Chateauneuf-du-Pape),https://en.chateauneuf.com/appellation-chateauneuf-du-pape/vintages/chateauneuf-du-pape-2022/
-southern_rhone,2023,,2023-08-15,white_start,approx,Whites from mid-August; no red date (Chateauneuf-du-Pape),https://en.chateauneuf.com/appellation-chateauneuf-du-pape/vintages/chateauneuf-du-pape-2023/
-southern_rhone,2024,,2024-09-09,start_unknown_colour,week,Blog dated 15 Sep 2024 says harvest started that week; colour not given,https://www.laraffine.net/2023-blog/2024/9/15/chateauneuf-du-pape-la-vendange-commence-
-southern_rhone,2025,,2025-08-10,white_start,day,Some white parcels from 10 Aug; no red start date (Chateauneuf-du-Pape),https://en.chateauneuf.com/appellation-chateauneuf-du-pape/vintages/2025-2/
+avignon,2000,8.9,2000-09-09,regional_composite,day,"Regional composite, days after 31 Aug rounded",Daux et al. 2012 (NOAA europe2012ghd.txt)
+avignon,2001,7.9,2001-09-08,regional_composite,day,"Regional composite, days after 31 Aug rounded",Daux et al. 2012 (NOAA europe2012ghd.txt)
+avignon,2002,10.9,2002-09-11,regional_composite,day,"Regional composite, days after 31 Aug rounded",Daux et al. 2012 (NOAA europe2012ghd.txt)
+avignon,2003,0.0,2003-08-31,regional_composite,day,"Regional composite, days after 31 Aug rounded",Daux et al. 2012 (NOAA europe2012ghd.txt)
+avignon,2004,12.9,2004-09-13,regional_composite,day,"Regional composite, days after 31 Aug rounded",Daux et al. 2012 (NOAA europe2012ghd.txt)
+avignon,2005,9.9,2005-09-10,regional_composite,day,"Regional composite, days after 31 Aug rounded",Daux et al. 2012 (NOAA europe2012ghd.txt)
+avignon,2020,,2020-08-25,single_estate,day,Whites at Chateau Maucoil (Chateauneuf-du-Pape); another domaine started 3 Sep,https://www.musee-boissons.com/pages/za_chateauneuf_pape.html
+avignon,2021,,2021-09-10,official_opening,day,Official opening of the Chateauneuf-du-Pape harvest proclaimed Fri 10 Sep; some domaines picked whites from 2 Sep,https://www.musee-boissons.com/pages/za_chateauneuf_pape.html
+avignon,2022,,2022-08-23,red_start,day,First Syrah from 23 Aug; some whites from 17 Aug (Chateauneuf-du-Pape),https://en.chateauneuf.com/appellation-chateauneuf-du-pape/vintages/chateauneuf-du-pape-2022/
+avignon,2023,,2023-08-15,white_start,approx,Whites from mid-August; no red date (Chateauneuf-du-Pape),https://en.chateauneuf.com/appellation-chateauneuf-du-pape/vintages/chateauneuf-du-pape-2023/
+avignon,2024,,2024-09-09,start_unknown_colour,week,Blog dated 15 Sep 2024 says harvest started that week; colour not given,https://www.laraffine.net/2023-blog/2024/9/15/chateauneuf-du-pape-la-vendange-commence-
+avignon,2025,,2025-08-10,white_start,day,Some white parcels from 10 Aug; no red start date (Chateauneuf-du-Pape),https://en.chateauneuf.com/appellation-chateauneuf-du-pape/vintages/2025-2/

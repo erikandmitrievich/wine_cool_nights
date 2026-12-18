@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
 PROCESSED = ROOT / "data" / "processed"
 FIGURES = ROOT / "figs"
+HARVEST = RAW / "harvest_dates.csv"
 
 # Warmest to coolest; plots draw the cities in this order.
 CITIES = {

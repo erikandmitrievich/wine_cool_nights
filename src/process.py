@@ -1,14 +1,14 @@
 """
 Compute monthly climatology and cool-night metrics from daily Tmin.
 
-Input:  data/processed/tmin_<period>.csv
+Input:  data/processed/tmin_<period>.csv, data/raw/harvest_dates.csv
 Output: data/processed/climatology.csv   (city, period, month, tropical_nights, tmin_tropical)
-        data/processed/cool_nights.csv   (city, period, year, window, tmin_mean)
+        data/processed/cool_nights.csv   (city, period, year, window, tmin_mean, kind)
 """
 
 import pandas as pd
 
-from config import PROCESSED, PERIODS, TROPICAL, CITIES
+from config import PROCESSED, PERIODS, TROPICAL, CITIES, HARVEST
 
 
 def load_tmin(period):
@@ -17,6 +17,16 @@ def load_tmin(period):
     """
 
     return pd.read_csv(PROCESSED / f"tmin_{period}.csv", parse_dates=["date"])
+
+
+def load_harvest():
+    """
+    Return the day before each harvest date, with the date's kind.
+    """
+
+    h = pd.read_csv(HARVEST, parse_dates=["date"])
+    h["end"] = h["date"] - pd.Timedelta(days=1)
+    return h[["city", "year", "end", "kind"]]
 
 
 def climatology(tmin, period, years):
@@ -44,27 +54,33 @@ def cool_nights(tmin, ends, days=30):
     Input:  ends with columns city, year, end
     """
 
-    df = tmin.merge(ends, on="city")
+    df = tmin.merge(ends[["city", "year", "end"]], on="city")
     df = df[(df["date"] > df["end"] - pd.Timedelta(days=days)) & (df["date"] <= df["end"])]
     return df.groupby(["city", "year"])["tmin_c"].mean().reset_index(name="tmin_mean")
 
 
 def main():
     """
-    Write the climatology and the cool-night metrics for every period.
+    Write the climatology and both cool-night windows for every period.
     """
 
+    harvest = load_harvest()
     clims, cools = [], []
 
     for period, (first, last) in PERIODS.items():
         tmin = load_tmin(period)
         clims.append(climatology(tmin, period, last - first + 1))
         years = range(first, last + 1)
-        ends = pd.DataFrame(
+
+        september = pd.DataFrame(
             [(city, y, pd.Timestamp(y, 9, 30)) for city in CITIES for y in years],
             columns=["city", "year", "end"],
         )
-        cools.append(cool_nights(tmin, ends).assign(period=period, window="september"))
+        cools.append(cool_nights(tmin, september).assign(period=period, window="september"))
+
+        ends = harvest[harvest["year"].isin(years)]
+        moving = cool_nights(tmin, ends).merge(ends[["city", "year", "kind"]], on=["city", "year"])
+        cools.append(moving.assign(period=period, window="pre_harvest"))
 
     pd.concat(clims).round(2).to_csv(PROCESSED / "climatology.csv", index=False)
     pd.concat(cools).round(2).to_csv(PROCESSED / "cool_nights.csv", index=False)
