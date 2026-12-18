@@ -2,6 +2,7 @@
 Paths and study settings shared by the scripts.
 """
 
+import os
 from pathlib import Path
 
 
@@ -19,10 +20,18 @@ CITIES = {
     "beaune":   (47.02,  4.84),
 }
 
+# "main": the periods the assignment asks for. "long": bonus with 20-year periods,
+# written to data/processed/long and figs/long. Set by `just <step> long`.
+TIMELINE = os.environ.get("TIMELINE", "main")
+
 PERIODS = {
-    "2000-2005": (2000, 2005),
-    "2020-2025": (2020, 2025),
-}
+    "main": {"2000-2005": (2000, 2005), "2020-2025": (2020, 2025)},
+    "long": {"1981-2000": (1981, 2000), "2006-2025": (2006, 2025)},
+}[TIMELINE]
+
+if TIMELINE != "main":
+    PROCESSED = PROCESSED / TIMELINE
+    FIGURES = FIGURES / TIMELINE
 
 TROPICAL = 20  # °C: a night with Tmin above this is a tropical night
 

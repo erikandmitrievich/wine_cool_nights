@@ -1,5 +1,8 @@
 python := ".venv/bin/python3"
 
+# Steps take an optional timeline: "main" (2000–2005 vs 2020–2025, the assignment)
+# or "long" (1981–2000 vs 2006–2025, bonus). Example: just all long
+
 
 default:
     @just --list
@@ -10,27 +13,27 @@ setup:
     {{python}} -m pip install -r requirements.txt
 
 
-download:
-    {{python}} src/download.py
+download timeline="main":
+    TIMELINE={{timeline}} {{python}} src/download.py
 
 
-prepare:
-    {{python}} src/prepare.py
+prepare timeline="main":
+    TIMELINE={{timeline}} {{python}} src/prepare.py
 
 
-plot:
-    {{python}} src/plot.py
+plot timeline="main":
+    TIMELINE={{timeline}} {{python}} src/plot.py
 
 
-process:
-    {{python}} src/process.py
+process timeline="main":
+    TIMELINE={{timeline}} {{python}} src/process.py
 
 
-api:
-    {{python}} -m uvicorn api:app --reload --app-dir src
+api timeline="main":
+    TIMELINE={{timeline}} {{python}} -m uvicorn api:app --reload --app-dir src
 
 
-all: download prepare process plot
+all timeline="main": (download timeline) (prepare timeline) (process timeline) (plot timeline)
 
 
 clean:
