@@ -16,7 +16,7 @@ def main():
 
     RAW.mkdir(parents=True, exist_ok=True)
 
-    client = cdsapi.Client()
+    client = None  # created on first download, so existing files need no CDS key
 
     for city, (lat, lon) in CITIES.items():
         for period, (start, end) in PERIODS.items():
@@ -28,6 +28,8 @@ def main():
                 print("already have", target)
                 continue
 
+            if client is None:
+                client = cdsapi.Client()
             client.retrieve(
                 "reanalysis-era5-single-levels-timeseries",
                 {
