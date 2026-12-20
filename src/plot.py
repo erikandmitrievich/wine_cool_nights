@@ -82,8 +82,8 @@ def monthly_climatology(smooth_days=7):
     """
     Plot mean Tmin per city, the earlier period in grey and the later in colour.
 
-    Top row: by month. Bottom row: August and September by day, smoothed over
-    smooth_days days (1 means no smoothing).
+    Top row: by month, with August and September shaded. Bottom row: August and
+    September by day, smoothed over smooth_days days (1 means no smoothing).
     """
 
     old, new = PERIODS
@@ -109,6 +109,7 @@ def monthly_climatology(smooth_days=7):
 
             if subfig is top:
                 ax.set_xticks(range(1, 13), "JFMAMJJASOND")
+                ax.axvspan(7.5, 9.5, color="0.94", linewidth=0, zorder=0)  # the months shown below
             else:
                 ax.xaxis.set_major_locator(mdates.DayLocator(bymonthday=[1, 15]))
                 ax.xaxis.set_major_formatter(mdates.DateFormatter("%-d %b"))
