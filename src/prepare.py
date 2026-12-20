@@ -6,22 +6,12 @@ Output: data/processed/tmin_<period>.csv     (date, city, tmin_c)
         data/processed/tropical_nights.csv   (city, period, year, tropical_nights)
 """
 
-import zipfile
-
 import pandas as pd
 
 from config import RAW, PROCESSED, CITIES, PERIODS, TROPICAL
 
 
 KELVIN = 273.15
-
-
-def read_raw(path):
-    """
-    Read a downloaded ERA5 file, whether it is zipped or plain CSV.
-    """
-
-    return pd.read_csv(path, compression="zip" if zipfile.is_zipfile(path) else None)
 
 
 def daily_min(city, period, first, last):
@@ -31,7 +21,7 @@ def daily_min(city, period, first, last):
     Fails if any day is missing.
     """
 
-    hourly = read_raw(RAW / f"{city}_{period}.zip")
+    hourly = pd.read_csv(RAW / f"{city}_{period}.zip")
 
     temp_c = hourly["t2m"] - KELVIN
     time = pd.to_datetime(hourly["valid_time"], utc=True).dt.tz_convert("Europe/Paris")

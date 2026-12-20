@@ -30,11 +30,15 @@ process timeline="main":
     TIMELINE={{timeline}} {{python}} src/process.py
 
 
+bootstrap timeline="main":
+    TIMELINE={{timeline}} {{python}} src/bootstrap.py
+
+
 api timeline="main":
     TIMELINE={{timeline}} {{python}} -m uvicorn api:app --reload --app-dir src
 
 
-all timeline="main": (download timeline) (prepare timeline) (process timeline) (plot timeline)
+all timeline="main": (download timeline) (prepare timeline) (process timeline) (bootstrap timeline) (plot timeline)
 
 
 clean:
