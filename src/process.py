@@ -63,11 +63,16 @@ def main():
     """
     Write the climatology and both cool-night windows for every period.
 
-    The pre-harvest window needs a harvest date for every city and year, so it
-    is left out of the long timeline.
+    The pre-harvest window needs a harvest date for every city and every year
+    of both periods; without that (the long timeline) only September is written.
     """
 
+    all_years = [y for first, last in PERIODS.values() for y in range(first, last + 1)]
     harvest = load_harvest()
+    harvest = harvest[harvest["year"].isin(all_years)]
+    complete = len(harvest) == len(CITIES) * len(all_years)
+    if not complete:
+        print("harvest dates missing, pre-harvest window skipped")
     clims, cools = [], []
 
     for period, (first, last) in PERIODS.items():
@@ -81,13 +86,10 @@ def main():
         )
         cools.append(cool_nights(tmin, september).assign(period=period, window="september"))
 
-        # pre-harvest only when every city has a harvest date for every year
-        ends = harvest[harvest["year"].isin(years)]
-        if len(ends) < len(CITIES) * len(years):
-            print(f"{period}: harvest dates missing, pre-harvest window skipped")
-            continue
-        moving = cool_nights(tmin, ends).merge(ends[["city", "year", "kind"]], on=["city", "year"])
-        cools.append(moving.assign(period=period, window="pre_harvest"))
+        if complete:
+            ends = harvest[harvest["year"].isin(years)]
+            moving = cool_nights(tmin, ends).merge(ends[["city", "year", "kind"]], on=["city", "year"])
+            cools.append(moving.assign(period=period, window="pre_harvest"))
 
     pd.concat(clims).round(2).to_csv(PROCESSED / "climatology.csv", index=False)
     pd.concat(cools).round(2).to_csv(PROCESSED / "cool_nights.csv", index=False)

@@ -1,7 +1,8 @@
 python := ".venv/bin/python3"
 
-# Steps take an optional timeline: "main" (2000–2005 vs 2020–2025, the assignment)
-# or "long" (1981–2000 vs 2006–2025, bonus). Example: just all long
+# Steps take an optional timeline: "main" (2000–2005 vs 2020–2025, the assignment),
+# "long" (1981–2000 vs 2006–2025) or "harvest" (1981–2000 vs 2020–2025).
+# Example: just all harvest
 
 
 default:
