@@ -32,7 +32,7 @@ Towns: Beaune (Burgundy), Bordeaux, Avignon (Southern Rhône).
 | long     | 1981–2000 vs 2006–2025 | =just all long=    | September over 20-year periods (no harvest dates 2007–2019) |
 | harvest  | 1981–2000 vs 2020–2025 | =just all harvest= | the main result: nights before harvest                      |
 
-The "how sure are we" check: =TIMELINE=<name> .venv/bin/python3 src/bootstrap.py= writes =bootstrap.csv= into that timeline's folder (there is no =just= recipe for it).
+The "how sure are we" check: =just bootstrap <timeline>= (also part of =just all=) writes =bootstrap.csv= into that timeline's folder.
 
 * Where things are
 
