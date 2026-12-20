@@ -1,0 +1,117 @@
+#+title: Status
+#+author: Erik An
+#+email: obluda2173@gmail.com
+#+date: <2026-12-18>
+#+lastmod: <2026-12-20 12:55>
+#+options: toc:nil num:nil tags:nil
+#+startup: overview inlineimages
+
+One page to come back to when it gets messy.
+
+* Question and answer
+
+Are France's classic wine regions losing their cool nights before harvest?
+
+Short answer: yes. Not because September got warmer (it barely did), but because grapes now ripen 2–3 weeks earlier, in warmer late-summer nights. The standard September measure misses this.
+
+Towns: Beaune (Burgundy), Bordeaux, Avignon (Southern Rhône).
+
+* Deadlines
+
+| What                         | When             |
+|------------------------------+------------------|
+| Material (essay, pitch file) | 06.01.2027 24:00 |
+| Pitch (90 s)                 | 07 or 08.01.2027 |
+| GitHub link                  | 08.01.2027 24:00 |
+
+* Three comparisons in the repo
+
+| Timeline | Periods                | Run                | Used for                                                    |
+|----------+------------------------+--------------------+-------------------------------------------------------------|
+| main     | 2000–2005 vs 2020–2025 | =just all=         | the assignment's parts 1–3                                  |
+| long     | 1981–2000 vs 2006–2025 | =just all long=    | September over 20-year periods (no harvest dates 2007–2019) |
+| harvest  | 1981–2000 vs 2020–2025 | =just all harvest= | the main result: nights before harvest                      |
+
+The "how sure are we" check: =TIMELINE=<name> .venv/bin/python3 src/bootstrap.py= writes =bootstrap.csv= into that timeline's folder (there is no =just= recipe for it).
+
+* Where things are
+
+** Done and on GitHub
+
+- [X] Parts 1–3: data, tropical nights, monthly climatology, figures, API
+- [X] Harvest dates: 1981–2006 from Daux et al. 2012, 2020–2025 from web reports (=data/raw/harvest_dates.csv=)
+- [X] Two windows per year: September, and the 30 days before harvest
+- [X] Figure: night low per year, both windows (=figs/<timeline>/cool_nights_by_year.png=)
+- [X] The three timelines with their outputs, and =src/bootstrap.py=
+
+** Only in the chat, not in the repo
+
+- The year-by-year trends and the split of the warming into "earlier harvest" and "warmer calendar" (numbers below). If the essay quotes them, they need a script in the repo.
+
+** Still to do
+
+- [ ] Essay (outline in =essay_outline.org=; its Limits line "Daux covers only 2000–2005" is out of date)
+- [ ] Pitch (90 s) and its slide
+- [ ] Hand in: material on Moodle by 06.01, GitHub link by 08.01, make the repo public after 08.01
+- [ ] Optional: compare ERA5 with Météo-France stations. Not started; fine to drop.
+
+* Results
+
+** Main result: nights before harvest, 1981–2000 → 2020–2025 (=just all harvest=)
+
+| Town     | Harvest (mean date) | Nights before harvest    | 95% range    | September nights      | 95% range     |
+|----------+---------------------+--------------------------+--------------+-----------------------+---------------|
+| Beaune   | 21 Sep → 6 Sep      | 12.50 → 15.00 °C (+2.50) | 1.05 to 3.91 | 11.40 → 12.15 (+0.75) | −0.26 to 1.90 |
+| Bordeaux | 19 Sep → 7 Sep      | 14.55 → 16.36 °C (+1.82) | 0.17 to 3.35 | 13.28 → 13.98 (+0.70) | −0.45 to 1.94 |
+| Avignon  | 17 Sep → 26 Aug     | 16.82 → 19.39 °C (+2.57) | 1.61 to 3.53 | 15.03 → 15.35 (+0.32) | −0.67 to 1.24 |
+
+1. The nights before harvest warmed by about 2 °C, and every range is above 0. September did not change beyond chance.
+2. Why: harvest moved 11–22 days earlier, so the last month of ripening now falls in warmer late-summer weeks. About half (Bordeaux) to three quarters (Avignon) of the warming comes from this shift, the rest from the same dates getting warmer. (Computed in the chat.)
+3. Year by year, with only the Daux dates (1981–2006, one consistent source): harvest 6–7 days earlier per decade, nights before harvest +1.0 to +1.2 °C per decade (clear in all three), September flat. (Computed in the chat.)
+4. Cool Night Index classes applied to the month before harvest: Beaune cool → temperate, Avignon temperate → warm, Bordeaux stays temperate. Measured in September, the index still calls Beaune "very cool" to "cool".
+
+** September alone
+
+| Comparison                  | Beaune                | Bordeaux              | Avignon               |
+|-----------------------------+-----------------------+-----------------------+-----------------------|
+| 2000–05 → 2020–25           | +0.75 (−0.45 to 2.05) | +1.16 (−0.19 to 2.55) | +0.51 (−0.50 to 1.46) |
+| 1981–2000 → 2006–25         | +0.21 (−0.58 to 1.02) | +0.23 (−0.50 to 0.99) | +0.35 (−0.32 to 1.02) |
+| Trend 1981–2025, per decade | +0.11 (−0.20 to 0.41) | +0.11 (−0.18 to 0.39) | +0.08 (−0.17 to 0.34) |
+
+No comparison shows a clear change. The 2000–05 → 2020–25 numbers look bigger because 2020–25 had warm Septembers. Over the whole year, nights did warm clearly: +0.22 to +0.29 °C per decade (trend, computed in the chat).
+
+** The assignment's periods: 2000–05 → 2020–25
+
+Nights before harvest +0.60 to +0.90 °C, every range includes 0. The change is small here because 2000–05 already came after most of the harvest shift (and includes 2003). In all 36 years the month before harvest is 2.4–4 °C warmer than September.
+
+** Tropical nights (above 20 °C)
+
+2000–05 → 2020–25: Beaune 2.7 → 2.8, Bordeaux 7.5 → 8.2, Avignon 28 → 34 per year. 1981–2000 → 2006–25: Avignon 20.5 → 30.0 (clear), Beaune 1.3 → 2.7 (just clear), Bordeaux 4.4 → 6.3 (not clear). The standard heat measure says little about the northern regions.
+
+* What the "95% range" means
+
+One odd year (like 2003) can move a period's average a lot. So =bootstrap.py= redraws each period's years at random 10,000 times (a year can come up twice, another not at all) and recomputes the change each time. The middle 95% of those changes is the range. If it includes 0, the change could just be which years fell in each period.
+
+* Weak spots (for Limits)
+
+- Harvest dates: the Daux values are regional averages, not each town's own date, and the 2020–25 dates are of mixed kinds (red start, white start, single estate, forecast). The Daux-only trend (1981–2006) gives the same answer, so the result does not rest on the mix. Bordeaux is the most sensitive: without its 2022 date (a white-grape start) its change is +1.5 °C and the range touches 0.
+- No harvest dates for 2007–2019.
+- The Southern Rhône column in the NOAA file is one year late; corrected, and noted in the CSV.
+- The 30 days before harvest stand in for the last phase of ripening; a fixed length is a simplification.
+- ERA5 squares are 25–30 km: no slopes, no town heat. The Bordeaux square covers the city, part of Pessac-Léognan and Entre-Deux-Mers, not the Médoc or Saint-Émilion.
+- The assignment's 6-year periods are short.
+
+* Decisions
+
+- 18.12: the assignment's periods stay for parts 1–3; longer comparisons are Extra.
+- 20.12: keep the original question and answer it with the nights before harvest, 1981–2000 vs 2020–2025.
+
+* Essay story in one paragraph
+
+Great wine needs warm days and cool nights: in the last month before harvest, cool nights keep acidity and help colour and aroma. Measured the classic way, in September, nights in Burgundy, Bordeaux and the Southern Rhône have barely changed since the 1980s. But grapes no longer ripen in September: harvests now come 11–22 days earlier than in 1981–2000, so the last month of ripening falls in warmer late-summer weeks. The nights grapes actually ripen in have warmed by about 2 °C (Beaune 12.5 → 15.0 °C, Avignon 16.8 → 19.4 °C), moving Burgundy from "cool" to "temperate" and the Southern Rhône from "temperate" to "warm" nights. So yes, the regions are losing their cool nights before harvest, mostly because ripening has moved, and the usual measures (September nights, tropical nights) hardly see it.
+
+* To cite
+
+- Daux et al. 2012, Climate of the Past 8, 1403–1418, plus the NOAA data file's URL and the date you downloaded it (NOAA asks for both)
+- Hersbach et al. 2020 (ERA5)
+- Tonietto & Carbonneau 2004 (Cool Night Index)
