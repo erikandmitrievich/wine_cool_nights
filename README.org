@@ -25,11 +25,13 @@ Contains modified Copernicus Climate Change Service information (2026).
 | Bordeaux | Bordeaux       |
 | Avignon  | Southern Rhône |
 
-| Timeline | Periods                | Output                                     |
-|----------+------------------------+--------------------------------------------|
-| main     | 2000–2005 vs 2020–2025 | =data/processed/=, =figs/=                 |
-| long     | 1981–2000 vs 2006–2025 | =data/processed/long/=, =figs/long/=       |
-| harvest  | 1981–2000 vs 2020–2025 | =data/processed/harvest/=, =figs/harvest/= |
+| Timeline | Periods                |
+|----------+------------------------|
+| main     | 2000–2005 vs 2020–2025 |
+| long     | 1981–2000 vs 2006–2025 |
+| harvest  | 1981–2000 vs 2020–2025 |
+
+Each timeline writes to =data/processed/<timeline>/= and =figs/<timeline>/=.
 
 * Metrics
 

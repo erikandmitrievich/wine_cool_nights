@@ -23,7 +23,7 @@ CITIES = {
 # "main": the periods the assignment asks for.
 # "long": 20-year periods (September only: no harvest dates for 2007-2019).
 # "harvest": 1981-2000 vs 2020-2025, every year has a harvest date.
-# Timelines other than main write to data/processed/<timeline> and figs/<timeline>.
+# Each timeline writes to data/processed/<timeline> and figs/<timeline>.
 # Set by `just <step> <timeline>`.
 TIMELINE = os.environ.get("TIMELINE", "main")
 
@@ -33,9 +33,8 @@ PERIODS = {
     "harvest": {"1981-2000": (1981, 2000), "2020-2025": (2020, 2025)},
 }[TIMELINE]
 
-if TIMELINE != "main":
-    PROCESSED = PROCESSED / TIMELINE
-    FIGURES = FIGURES / TIMELINE
+PROCESSED = PROCESSED / TIMELINE
+FIGURES = FIGURES / TIMELINE
 
 TROPICAL = 20  # °C: a night with Tmin above this is a tropical night
 
