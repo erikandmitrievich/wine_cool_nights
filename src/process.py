@@ -1,9 +1,9 @@
 """
 Compute monthly climatology and cool-night metrics from daily Tmin.
 
-Input:  data/processed/tmin_<period>.csv, data/raw/harvest_dates.csv
-Output: data/processed/climatology.csv   (city, period, month, tropical_nights, tmin_tropical)
-        data/processed/cool_nights.csv   (city, period, year, window, tmin_mean, kind)
+Input:  data/processed/<timeline>/tmin_<period>.csv, data/raw/harvest_dates.csv
+Output: data/processed/<timeline>/climatology.csv   (city, period, month, tropical_nights, tmin_tropical)
+        data/processed/<timeline>/cool_nights.csv   (city, period, year, window, tmin_mean, kind)
 """
 
 import pandas as pd

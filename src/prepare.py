@@ -2,8 +2,8 @@
 Turn hourly ERA5 temperature into daily minima and yearly tropical-night counts.
 
 Input:  data/raw/<city>_<period>.zip
-Output: data/processed/tmin_<period>.csv     (date, city, tmin_c)
-        data/processed/tropical_nights.csv   (city, period, year, tropical_nights)
+Output: data/processed/<timeline>/tmin_<period>.csv     (date, city, tmin_c)
+        data/processed/<timeline>/tropical_nights.csv   (city, period, year, tropical_nights)
 """
 
 import pandas as pd

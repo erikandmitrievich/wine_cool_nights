@@ -1,8 +1,8 @@
 """
 Bootstrap 95% intervals for the P1 -> P2 change in cool-night Tmin.
 
-Input:  data/processed/cool_nights.csv
-Output: data/processed/bootstrap.csv   (city, window, delta, low, high)
+Input:  data/processed/<timeline>/cool_nights.csv
+Output: data/processed/<timeline>/bootstrap.csv   (city, window, delta, low, high)
 """
 
 import numpy as np

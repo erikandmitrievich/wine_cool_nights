@@ -1,12 +1,12 @@
 """
 Draw the project figures.
 
-Input:  data/processed/tropical_nights.csv
-        data/processed/tmin_<period>.csv
-        data/processed/cool_nights.csv
-Output: figs/tropical_nights_by_period.png
-        figs/monthly_climatology.png
-        figs/cool_nights_by_year.png
+Input:  data/processed/<timeline>/tropical_nights.csv
+        data/processed/<timeline>/tmin_<period>.csv
+        data/processed/<timeline>/cool_nights.csv
+Output: figs/<timeline>/tropical_nights_by_period.png
+        figs/<timeline>/monthly_climatology.png
+        figs/<timeline>/cool_nights_by_year.png
 """
 
 import matplotlib.dates as mdates
