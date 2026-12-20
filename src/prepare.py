@@ -1,27 +1,29 @@
 """
 Turn hourly ERA5 temperature into daily minima and yearly tropical-night counts.
 
-Input:  data/raw/<city>_<period>.zip
-Output: data/processed/<timeline>/tmin_<period>.csv     (date, city, tmin_c)
-        data/processed/<timeline>/tropical_nights.csv   (city, period, year, tropical_nights)
+Input:  data/raw/<city>.zip
+Output: data/processed/extra/tmin.csv                     (date, city, tmin_c), every year
+        data/processed/assignment/tmin_<period>.csv       (date, city, tmin_c)
+        data/processed/assignment/tropical_nights.csv     (city, period, year, tropical_nights)
 """
 
 import pandas as pd
 
-from config import RAW, PROCESSED, CITIES, PERIODS, TROPICAL
+from config import RAW, PROCESSED, CITIES, YEARS, PERIODS, TROPICAL
 
 
 KELVIN = 273.15
 
 
-def daily_min(city, period, first, last):
+def daily_min(city):
     """
-    Return the daily minimum temperature in °C (Paris time) for years first to last.
+    Return one city's daily minimum temperature in °C (Paris time) for every year.
 
     Fails if any day is missing.
     """
 
-    hourly = pd.read_csv(RAW / f"{city}_{period}.zip")
+    first, last = YEARS
+    hourly = pd.read_csv(RAW / f"{city}.zip")
 
     temp_c = hourly["t2m"] - KELVIN
     time = pd.to_datetime(hourly["valid_time"], utc=True).dt.tz_convert("Europe/Paris")
@@ -35,7 +37,7 @@ def daily_min(city, period, first, last):
     days = days[days["date"].dt.year.between(first, last)]
 
     expected = len(pd.date_range(f"{first}-01-01", f"{last}-12-31"))
-    assert len(days) == expected, f"{city} {period}: {len(days)} days, expected {expected}"
+    assert len(days) == expected, f"{city}: {len(days)} days, expected {expected}"
 
     return days
 
@@ -53,19 +55,23 @@ def tropical_nights(tmin, period):
 
 def main():
     """
-    Write the daily minima and the tropical-night counts for every period.
+    Write the daily minima for every year and for each period, and the tropical-night counts.
     """
 
-    PROCESSED.mkdir(parents=True, exist_ok=True)
-    all_counts = []
+    for part in ["assignment", "extra"]:
+        (PROCESSED / part).mkdir(parents=True, exist_ok=True)
 
+    tmin = pd.concat([daily_min(city) for city in CITIES])
+    tmin.to_csv(PROCESSED / "extra" / "tmin.csv", index=False, date_format="%Y-%m-%d")
+
+    all_counts = []
     for period, (first, last) in PERIODS.items():
-        tmin = pd.concat([daily_min(city, period, first, last) for city in CITIES])
-        tmin.to_csv(PROCESSED / f"tmin_{period}.csv", index=False, date_format="%Y-%m-%d")
-        all_counts.append(tropical_nights(tmin, period))
+        part = tmin[tmin["date"].dt.year.between(first, last)]
+        part.to_csv(PROCESSED / "assignment" / f"tmin_{period}.csv", index=False, date_format="%Y-%m-%d")
+        all_counts.append(tropical_nights(part, period))
 
     counts = pd.concat(all_counts)
-    counts.to_csv(PROCESSED / "tropical_nights.csv", index=False)
+    counts.to_csv(PROCESSED / "assignment" / "tropical_nights.csv", index=False)
 
     print(counts.pivot(index="year", columns="city", values="tropical_nights"))
 

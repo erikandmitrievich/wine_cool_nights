@@ -13,7 +13,10 @@ Tools for Data Science, University of Vienna, WS 2026/27. Temperature option.
 * Data
 
 - ERA5 hourly 2 m temperature, =reanalysis-era5-single-levels-timeseries= (Copernicus Climate Data Store)
-- Grape harvest dates: Daux et al. 2012 (NOAA Paleoclimatology) for 1981–2006, web reports for 2020–2025 (source per row in =data/raw/harvest_dates.csv=)
+- Grape harvest dates (source per row in =data/raw/harvest_dates.csv=):
+  - 1981–2006: Daux et al. 2012 (NOAA Paleoclimatology)
+  - 2007–2019: ISVV vintage reports (Bordeaux), one Côte de Nuits producer's picking dates on JancisRobinson.com (Burgundy), Châteauneuf-du-Pape reports (Avignon; none for 2010 and 2011)
+  - 2020–2025: web reports
 
 Contains modified Copernicus Climate Change Service information (2026).
 
@@ -25,25 +28,23 @@ Contains modified Copernicus Climate Change Service information (2026).
 | Bordeaux | Bordeaux       |
 | Avignon  | Southern Rhône |
 
-| Timeline | Periods                |
-|----------+------------------------|
-| main     | 2000–2005 vs 2020–2025 |
-| long     | 1981–2000 vs 2006–2025 |
-| harvest  | 1981–2000 vs 2020–2025 |
-
-Each timeline writes to =data/processed/<timeline>/= and =figs/<timeline>/=.
+| Part       | Years                  | Output                                           |
+|------------+------------------------+--------------------------------------------------|
+| assignment | 2000–2005 vs 2020–2025 | =data/processed/assignment/=, =figs/assignment/= |
+| extra      | every year 1981–2025   | =data/processed/extra/=, =figs/extra/=           |
 
 * Metrics
 
 - Tropical nights: daily minimum > 20 °C
 - Mean daily minimum in September and in the 30 days before harvest, with Cool Night Index classes
 - Nights > 15 °C in September
+- Extra: trend per decade of the harvest date and of both mean minimums, with 95% ranges
 
 * Run
 
 #+begin_src sh
 just setup
-just all            # main; or: just all long, just all harvest
+just all
 just api
 #+end_src
 

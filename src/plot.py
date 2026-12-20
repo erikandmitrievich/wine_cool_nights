@@ -1,12 +1,16 @@
 """
 Draw the project figures.
 
-Input:  data/processed/<timeline>/tropical_nights.csv
-        data/processed/<timeline>/tmin_<period>.csv
-        data/processed/<timeline>/cool_nights.csv
-Output: figs/<timeline>/tropical_nights_by_period.png
-        figs/<timeline>/monthly_climatology.png
-        figs/<timeline>/cool_nights_by_year.png
+Input:  data/processed/assignment/tropical_nights.csv
+        data/processed/assignment/tmin_<period>.csv
+        data/processed/assignment/cool_nights.csv
+        data/processed/extra/cool_nights.csv
+        data/processed/extra/trends.csv
+        data/raw/harvest_dates.csv
+Output: figs/assignment/tropical_nights_by_period.png
+        figs/assignment/monthly_climatology.png
+        figs/assignment/cool_nights_by_year.png
+        figs/extra/trends.png
 """
 
 import matplotlib.dates as mdates
@@ -14,7 +18,7 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 import pandas as pd
 
-from config import FIGURES, PROCESSED, CITIES, PERIODS
+from config import FIGURES, PROCESSED, HARVEST, CITIES, PERIODS, YEARS
 
 
 COLORS = {"avignon": "#8f78d6", "bordeaux": "#a3233f", "beaune": "#d29a12"}
@@ -39,22 +43,20 @@ def tropical_nights_by_period():
     Plot tropical nights per year, one panel per period on the same y-axis.
     """
 
-    df = pd.read_csv(PROCESSED / "tropical_nights.csv")
+    df = pd.read_csv(PROCESSED / "assignment" / "tropical_nights.csv")
     counts = df.pivot(index="year", columns="city", values="tropical_nights")[list(CITIES)]
 
     fig, axes = plt.subplots(1, len(PERIODS), figsize=(11, 4.5), sharey=True, layout="constrained")
     for ax, (first, last) in zip(axes, PERIODS.values()):
         part = counts.reindex(range(first, last + 1))  # a missing year stays a gap
         part.plot.bar(ax=ax, color=COLORS, width=0.8, rot=0, legend=False)
-        step = 1 if len(part) <= 10 else 5  # long periods: label every 5th year
-        ax.set_xticks(range(0, len(part), step), part.index[::step])
         ax.set_title(f"{first}–{last}")
         ax.set_xlabel("")
         ax.grid(axis="y")
 
     axes[0].legend([city.title() for city in CITIES], loc="upper left", frameon=False)
     fig.suptitle("Tropical nights per year", x=0.01, ha="left", fontweight="bold")
-    fig.savefig(FIGURES / "tropical_nights_by_period.png")
+    fig.savefig(FIGURES / "assignment" / "tropical_nights_by_period.png")
     plt.close(fig)
 
 
@@ -67,7 +69,7 @@ def climatology(period, smooth_days):
     September are cut out.
     """
 
-    daily = pd.read_csv(PROCESSED / f"tmin_{period}.csv", parse_dates=["date"])
+    daily = pd.read_csv(PROCESSED / "assignment" / f"tmin_{period}.csv", parse_dates=["date"])
     day = pd.to_datetime("2000-" + daily["date"].dt.strftime("%m-%d"))
 
     monthly = daily.groupby([day.dt.month, "city"])["tmin_c"].mean().unstack()
@@ -113,7 +115,7 @@ def monthly_climatology(smooth_days=7):
                 ax.margins(x=0)
 
     top.axes[0].legend(loc="upper left", frameon=False)
-    fig.savefig(FIGURES / "monthly_climatology.png")
+    fig.savefig(FIGURES / "assignment" / "monthly_climatology.png")
     plt.close(fig)
 
 
@@ -123,13 +125,11 @@ def cool_nights_by_year():
 
     September is drawn faded, the 30 days before harvest in full colour.
     The periods sit side by side with a small gap, so the years between them
-    take no space. A window with no data (pre-harvest in the long timeline)
-    is left out.
+    take no space.
     """
 
-    df = pd.read_csv(PROCESSED / "cool_nights.csv")
+    df = pd.read_csv(PROCESSED / "assignment" / "cool_nights.csv")
     windows = {"pre_harvest": ("30 days before harvest", 1), "september": ("September", 0.4)}
-    windows = {w: style for w, style in windows.items() if w in set(df["window"])}
 
     # x position of each year: periods one after another, two empty slots between them
     x = {}
@@ -160,7 +160,88 @@ def cool_nights_by_year():
     handles.append(Line2D([], [], color="0.3", linestyle="--", label="period mean"))
     fig.legend(handles=handles, loc="outside upper right", ncol=len(handles), frameon=False)
     fig.suptitle("Mean minimum temperature per year", x=0.01, ha="left", fontweight="bold")
-    fig.savefig(FIGURES / "cool_nights_by_year.png")
+    fig.savefig(FIGURES / "assignment" / "cool_nights_by_year.png")
+    plt.close(fig)
+
+
+def as_date(days, _=None):
+    """
+    Return a number of days after 31 August as a date label, such as "15 Sep".
+    """
+
+    return (pd.Timestamp("2001-08-31") + pd.Timedelta(days=days)).strftime("%-d %b")
+
+
+def per_decade(row, unit):
+    """
+    Return a trend from trends.csv as text, such as "+1.0 °C per decade (0.6 to 1.4)".
+    """
+
+    text = f"{row['per_decade']:+.1f} {unit} per decade ({row['low']:.1f} to {row['high']:.1f})"
+    return text.replace("-", "−")
+
+
+def trends():
+    """
+    Plot each year's harvest date and mean Tmin per city, with straight-line trends.
+
+    Top row: harvest date. Bottom row: mean Tmin in the 30 days before harvest
+    (full colour) and in September (faded). Each trend line passes through the
+    mean of its points with the slope in trends.csv; the text gives that slope
+    and its 95% range.
+    """
+
+    df = pd.read_csv(PROCESSED / "extra" / "cool_nights.csv")
+    harvest = pd.read_csv(HARVEST, parse_dates=["date"])
+    harvest = harvest[harvest["year"].between(*YEARS)]
+    harvest["days"] = (harvest["date"] - pd.to_datetime(harvest["year"].astype(str) + "-08-31")).dt.days
+    slopes = pd.read_csv(PROCESSED / "extra" / "trends.csv").set_index(["city", "measure"])
+
+    fig, axes = plt.subplots(2, len(CITIES), figsize=(12, 7), sharex=True, sharey="row",
+                             layout="constrained")
+    for top, bottom, city in zip(axes[0], axes[1], CITIES):
+        h = harvest[harvest["city"] == city]
+        series = [(top, "harvest", h["year"], h["days"], 1)]
+        for window, alpha in [("pre_harvest", 1), ("september", 0.4)]:
+            w = df[(df["city"] == city) & (df["window"] == window)]
+            series.append((bottom, window, w["year"], w["tmin_mean"], alpha))
+
+        for ax, measure, x, y, alpha in series:
+            slope = slopes.loc[(city, measure), "per_decade"] / 10
+            ends = pd.Series([x.min(), x.max()])
+            ax.plot(x, y, "o", color=COLORS[city], alpha=alpha, markersize=4)
+            ax.plot(ends, y.mean() + slope * (ends - x.mean()), "--", color=COLORS[city],
+                    alpha=alpha, linewidth=1.5)
+
+        top.set_title(city.title())
+        top.text(0.02, 0.04, per_decade(slopes.loc[(city, "harvest")], "days"),
+                 transform=top.transAxes, fontsize="small")
+        bottom.text(0.02, 0.96, "before harvest " + per_decade(slopes.loc[(city, "pre_harvest")], "°C")
+                    + "\nSeptember " + per_decade(slopes.loc[(city, "september")], "°C"),
+                    transform=bottom.transAxes, va="top", fontsize="small")
+        for ax in (top, bottom):
+            ax.grid(axis="y")
+        top.yaxis.set_major_locator(plt.FixedLocator([-30, -16, 1, 15, 31, 45]))
+        top.yaxis.set_major_formatter(as_date)
+        bottom.yaxis.set_major_formatter("{x:g} °C")
+
+    # Room for the trend text: below the dates, above the temperatures.
+    low, high = axes[0, 0].get_ylim()
+    axes[0, 0].set_ylim(low - 0.15 * (high - low), high)
+    low, high = axes[1, 0].get_ylim()
+    axes[1, 0].set_ylim(low, high + 0.25 * (high - low))
+
+    axes[0, 0].set_ylabel("Harvest start")
+    axes[1, 0].set_ylabel("Mean minimum temperature")
+    handles = [
+        Line2D([], [], color="0.3", marker="o", markersize=4, linestyle="", label="30 days before harvest"),
+        Line2D([], [], color="0.3", marker="o", markersize=4, linestyle="", alpha=0.4, label="September"),
+        Line2D([], [], color="0.3", linestyle="--", label="trend"),
+    ]
+    fig.legend(handles=handles, loc="outside lower center", ncol=len(handles), frameon=False)
+    fig.suptitle(f"Harvest start and night minimum per year, {YEARS[0]}–{YEARS[1]}",
+                 x=0.01, ha="left", fontweight="bold")
+    fig.savefig(FIGURES / "extra" / "trends.png")
     plt.close(fig)
 
 
@@ -169,10 +250,12 @@ def main():
     Draw and save every figure.
     """
 
-    FIGURES.mkdir(parents=True, exist_ok=True)
+    for part in ["assignment", "extra"]:
+        (FIGURES / part).mkdir(parents=True, exist_ok=True)
     tropical_nights_by_period()
     monthly_climatology()
     cool_nights_by_year()
+    trends()
 
 
 if __name__ == "__main__":

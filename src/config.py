@@ -2,14 +2,13 @@
 Paths and study settings shared by the scripts.
 """
 
-import os
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
-PROCESSED = ROOT / "data" / "processed"
-FIGURES = ROOT / "figs"
+PROCESSED = ROOT / "data" / "processed"  # assignment/ (parts 1-3) and extra/
+FIGURES = ROOT / "figs"                  # the same two folders
 HARVEST = RAW / "harvest_dates.csv"
 
 # Warmest to coolest; plots draw the cities in this order.
@@ -20,21 +19,11 @@ CITIES = {
     "beaune":   (47.02,  4.84),
 }
 
-# "main": the periods the assignment asks for.
-# "long": 20-year periods (September only: no harvest dates for 2007-2019).
-# "harvest": 1981-2000 vs 2020-2025, every year has a harvest date.
-# Each timeline writes to data/processed/<timeline> and figs/<timeline>.
-# Set by `just <step> <timeline>`.
-TIMELINE = os.environ.get("TIMELINE", "main")
+# Every year downloaded. The Extra looks at all of them.
+YEARS = (1981, 2025)
 
-PERIODS = {
-    "main": {"2000-2005": (2000, 2005), "2020-2025": (2020, 2025)},
-    "long": {"1981-2000": (1981, 2000), "2006-2025": (2006, 2025)},
-    "harvest": {"1981-2000": (1981, 2000), "2020-2025": (2020, 2025)},
-}[TIMELINE]
-
-PROCESSED = PROCESSED / TIMELINE
-FIGURES = FIGURES / TIMELINE
+# The two periods the assignment compares.
+PERIODS = {"2000-2005": (2000, 2005), "2020-2025": (2020, 2025)}
 
 TROPICAL = 20  # °C: a night with Tmin above this is a tropical night
 
