@@ -25,6 +25,19 @@ beaune,2003,-10.1,2003-08-21,regional_composite,day,"Regional composite, days af
 beaune,2004,21.5,2004-09-22,regional_composite,day,"Regional composite, days after 31 Aug rounded",Daux et al. 2012 (NOAA europe2012ghd.txt)
 beaune,2005,13.5,2005-09-14,regional_composite,day,"Regional composite, days after 31 Aug rounded",Daux et al. 2012 (NOAA europe2012ghd.txt)
 beaune,2006,16.0,2006-09-16,regional_composite,day,"Regional composite, days after 31 Aug rounded",Daux et al. 2012 (NOAA europe2012ghd.txt)
+beaune,2007,,2007-08-31,single_estate,day,"Picking start of one Cote de Nuits producer (not named, colour not given); 1981-2006 overlap: 1.6 days later than Daux on average",https://www.jancisrobinson.com/articles/burgundy-picking-and-flowering-dates-1975-2020
+beaune,2008,,2008-09-23,single_estate,day,"Picking start of one Cote de Nuits producer (not named, colour not given); 1981-2006 overlap: 1.6 days later than Daux on average",https://www.jancisrobinson.com/articles/burgundy-picking-and-flowering-dates-1975-2020
+beaune,2009,,2009-09-10,single_estate,day,"Picking start of one Cote de Nuits producer (not named, colour not given); 1981-2006 overlap: 1.6 days later than Daux on average",https://www.jancisrobinson.com/articles/burgundy-picking-and-flowering-dates-1975-2020
+beaune,2010,,2010-09-21,single_estate,day,"Picking start of one Cote de Nuits producer (not named, colour not given); 1981-2006 overlap: 1.6 days later than Daux on average",https://www.jancisrobinson.com/articles/burgundy-picking-and-flowering-dates-1975-2020
+beaune,2011,,2011-08-29,single_estate,day,"Picking start of one Cote de Nuits producer (not named, colour not given); 1981-2006 overlap: 1.6 days later than Daux on average",https://www.jancisrobinson.com/articles/burgundy-picking-and-flowering-dates-1975-2020
+beaune,2012,,2012-09-22,single_estate,day,"Picking start of one Cote de Nuits producer (not named, colour not given); 1981-2006 overlap: 1.6 days later than Daux on average",https://www.jancisrobinson.com/articles/burgundy-picking-and-flowering-dates-1975-2020
+beaune,2013,,2013-09-28,single_estate,day,"Picking start of one Cote de Nuits producer (not named, colour not given); 1981-2006 overlap: 1.6 days later than Daux on average",https://www.jancisrobinson.com/articles/burgundy-picking-and-flowering-dates-1975-2020
+beaune,2014,,2014-09-15,single_estate,day,"Picking start of one Cote de Nuits producer (not named, colour not given); 1981-2006 overlap: 1.6 days later than Daux on average",https://www.jancisrobinson.com/articles/burgundy-picking-and-flowering-dates-1975-2020
+beaune,2015,,2015-09-05,single_estate,day,"Picking start of one Cote de Nuits producer (not named, colour not given); 1981-2006 overlap: 1.6 days later than Daux on average",https://www.jancisrobinson.com/articles/burgundy-picking-and-flowering-dates-1975-2020
+beaune,2016,,2016-09-21,single_estate,day,"Picking start of one Cote de Nuits producer (not named, colour not given); 1981-2006 overlap: 1.6 days later than Daux on average",https://www.jancisrobinson.com/articles/burgundy-picking-and-flowering-dates-1975-2020
+beaune,2017,,2017-09-02,single_estate,day,"Picking start of one Cote de Nuits producer (not named, colour not given); 1981-2006 overlap: 1.6 days later than Daux on average",https://www.jancisrobinson.com/articles/burgundy-picking-and-flowering-dates-1975-2020
+beaune,2018,,2018-08-29,single_estate,day,"Picking start of one Cote de Nuits producer (not named, colour not given); 1981-2006 overlap: 1.6 days later than Daux on average",https://www.jancisrobinson.com/articles/burgundy-picking-and-flowering-dates-1975-2020
+beaune,2019,,2019-09-09,single_estate,day,"Picking start of one Cote de Nuits producer (not named, colour not given); 1981-2006 overlap: 1.6 days later than Daux on average",https://www.jancisrobinson.com/articles/burgundy-picking-and-flowering-dates-1975-2020
 beaune,2020,,2020-08-30,earliest_start_region,approx,"Region-wide earliest start cited as previous record; conflicts with other reports, low confidence",https://www.vinabox.fr/actu/vendanges-millesimes/dates-vendanges-2026-calendrier-region/
 beaune,2021,,2021-09-15,expected_start,approx,"Cote de Beaune expected to start by Wed 15 Sep (forecast, not confirmed)",https://blog.le-bourguignon.fr/millesime-2021-les-vendanges-ont-commence/
 beaune,2022,,2022-08-29,bulk_start,day,"Bulk of harvest from 29 Aug in Cote chalonnaise, Cote de Beaune, Cote de Nuits; colour not given",https://blog.le-bourguignon.fr/vendanges-2022-commence-en-bourgogne/
@@ -57,6 +70,19 @@ bordeaux,2003,-4.3,2003-08-27,regional_composite,day,"Regional composite, days a
 bordeaux,2004,11.1,2004-09-11,regional_composite,day,"Regional composite, days after 31 Aug rounded",Daux et al. 2012 (NOAA europe2012ghd.txt)
 bordeaux,2005,-4.9,2005-08-26,regional_composite,day,"Regional composite, days after 31 Aug rounded",Daux et al. 2012 (NOAA europe2012ghd.txt)
 bordeaux,2006,16.1,2006-09-16,regional_composite,day,"Regional composite, days after 31 Aug rounded",Daux et al. 2012 (NOAA europe2012ghd.txt)
+bordeaux,2007,,2007-09-20,red_start,approx,ISVV: reds from around 20 Sep,https://www.bordeauxraisins.fr/images/millesimes/millesime_2007.pdf
+bordeaux,2008,,2008-09-30,red_start,approx,"ISVV: reds at the end of September, 10 days later than 2007",https://www.bordeauxraisins.fr/images/millesimes/millesime_2008.pdf
+bordeaux,2009,,2009-09-18,red_start,day,"ISVV: Merlot from 18 Sep on the earliest plots, most vineyards from 23 Sep",https://www.bordeauxraisins.fr/images/millesimes/millesime_2009_english.pdf
+bordeaux,2010,,2010-09-21,red_start,approx,ISVV: earliest Merlot around 21 Sep,https://www.bordeauxraisins.fr/images/millesimes/millesime_2010_english.pdf
+bordeaux,2011,,2011-09-05,red_start,day,ISVV: Merlot harvest began 5 Sep,https://www.bordeauxraisins.fr/images/millesimes/millesime_2011_english.pdf
+bordeaux,2012,,2012-09-25,red_start,day,ISVV: Merlot harvest began 25 Sep,https://www.bordeauxraisins.fr/images/millesimes/millesime_2012_english.pdf
+bordeaux,2013,,2013-09-24,red_start,week,ISVV: first grapes picked in the last week of September,https://www.bordeauxraisins.fr/images/millesimes/millesime_2013_english.pdf
+bordeaux,2014,,2014-09-24,red_start,week,ISVV: red harvest began with Merlot in the last week of September,https://www.bordeauxraisins.fr/images/millesimes/millesime_2014_english.pdf
+bordeaux,2015,,2015-09-21,red_start,approx,ISVV: Merlot from the last 10 days of September,https://www.bordeauxraisins.fr/images/millesimes/millesime_2015_english.pdf
+bordeaux,2016,,2016-09-15,red_start,week,ISVV: earliest Merlot plots in the third week of September,https://www.bordeauxraisins.fr/images/millesimes/2016_Vintage.pdf
+bordeaux,2017,,2017-09-11,red_start,approx,ISVV: Merlot moved forward to 11-20 Sep in some vineyards,https://www.bordeauxraisins.fr/images/millesimes/ISVV-2017-vintage-report.pdf
+bordeaux,2018,,2018-09-07,red_start,day,ISVV: red harvest began 7 Sep,https://www.bordeauxraisins.fr/images/millesimes/Vintage_report_2018_ISVV.pdf
+bordeaux,2019,,2019-09-16,red_start,week,ISVV: first bunches picked in the week of 16 Sep,https://www.bordeauxraisins.fr/images/millesimes/Report-Vintage-2019.pdf
 bordeaux,2020,,2020-09-07,red_start,week,Red grapes from week of 7 Sep (right bank); left bank week of 14 Sep,https://www.gcvb.fr/fr/evenements/451-les-vendanges-2020-se-poursuivent-dans-le-bordelais-avec-les-cepages-rouges-sous-un-soleil-radieux
 bordeaux,2021,,2021-09-15,red_start,approx,"Medoc: young-vine Merlot from mid-September, rest of Merlot to late September",https://www.thewinecellarinsider.com/2022/05/2021-st-julien-barrel-tasting-report-ratings-vintage-harvest-info/
 bordeaux,2022,,2022-08-17,white_start,day,Whites and cremant; derived from 2023 report (16 Aug was one day earlier than 2022); no red date,https://www.gcvb.fr/fr/evenements/1667-nouvelles-des-vendanges-a-bordeaux-en-2023
@@ -89,6 +115,17 @@ avignon,2003,0.0,2003-08-31,regional_composite,day,"Regional composite, days aft
 avignon,2004,12.9,2004-09-13,regional_composite,day,"Regional composite, days after 31 Aug rounded; value from the next year's row, since this column is one year late in the file",Daux et al. 2012 (NOAA europe2012ghd.txt)
 avignon,2005,9.9,2005-09-10,regional_composite,day,"Regional composite, days after 31 Aug rounded; value from the next year's row, since this column is one year late in the file",Daux et al. 2012 (NOAA europe2012ghd.txt)
 avignon,2006,9.5,2006-09-10,regional_composite,day,"Regional composite, days after 31 Aug rounded; value from the next year's row, since this column is one year late in the file",Daux et al. 2012 (NOAA europe2012ghd.txt)
+avignon,2007,,2007-09-04,official_opening,day,Ban des vendanges proclaimed 4 Sep (Chateauneuf-du-Pape),https://www.winewithseth.com/winewiki/2007-rhone-valley-vintage/
+avignon,2008,,2008-09-26,red_start,approx,Grenache and Mourvedre from the last days of September (Chateauneuf-du-Pape),https://en.chateauneuf.com/appellation-chateauneuf-du-pape/vintages/chateauneuf-du-pape-2008/
+avignon,2009,,2009-08-23,official_opening,day,Ban des vendanges fixed for 23 Aug (Chateauneuf-du-Pape),https://www.musee-boissons.com/pages/za_chateauneuf_pape.html
+avignon,2012,,2012-09-15,start_unknown_colour,approx,Harvest began mid-September in most cases (Chateauneuf-du-Pape); colour not given,https://en.chateauneuf.com/appellation-chateauneuf-du-pape/vintages/chateauneuf-du-pape-2012/
+avignon,2013,,2013-09-16,start_unknown_colour,approx,Harvest started in the second half of September (Chateauneuf-du-Pape); colour not given,https://en.chateauneuf.com/appellation-chateauneuf-du-pape/vintages/chateauneuf-du-pape-2013/
+avignon,2014,,2014-09-12,official_opening,day,Ban proclaimed Fri 12 Sep; some started 11 Sep (Chateauneuf-du-Pape),https://www.musee-boissons.com/pages/za_chateauneuf_pape.html
+avignon,2015,,2015-09-11,official_opening,day,Opening of the harvest proclaimed Fri 11 Sep (Chateauneuf-du-Pape),https://www.musee-boissons.com/pages/za_chateauneuf_pape.html
+avignon,2016,,2016-09-09,official_opening,day,Ban des vendanges held 9 Sep (Chateauneuf-du-Pape),https://www.musee-boissons.com/pages/za_chateauneuf_pape.html
+avignon,2017,,2017-09-08,official_opening,day,"Ban des vendanges proclaimed 8 Sep; whites started earlier, no date (Chateauneuf-du-Pape)",https://www.musee-boissons.com/pages/za_chateauneuf_pape.html
+avignon,2018,,2018-09-11,single_estate,day,Chapoutier started with Syrah on 11 Sep (Chateauneuf-du-Pape),https://www.musee-boissons.com/pages/za_chateauneuf_pape.html
+avignon,2019,,2019-09-11,single_estate,day,"Chapoutier: Syrah from 11 Sep, Grenache a few days later (Chateauneuf-du-Pape)",https://www.musee-boissons.com/pages/za_chateauneuf_pape.html
 avignon,2020,,2020-08-25,single_estate,day,Whites at Chateau Maucoil (Chateauneuf-du-Pape); another domaine started 3 Sep,https://www.musee-boissons.com/pages/za_chateauneuf_pape.html
 avignon,2021,,2021-09-10,official_opening,day,Official opening of the Chateauneuf-du-Pape harvest proclaimed Fri 10 Sep; some domaines picked whites from 2 Sep,https://www.musee-boissons.com/pages/za_chateauneuf_pape.html
 avignon,2022,,2022-08-23,red_start,day,First Syrah from 23 Aug; some whites from 17 Aug (Chateauneuf-du-Pape),https://en.chateauneuf.com/appellation-chateauneuf-du-pape/vintages/chateauneuf-du-pape-2022/

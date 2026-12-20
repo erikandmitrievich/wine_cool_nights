@@ -14,8 +14,8 @@ MONTHS = list(month_abbr)[1:]  # Jan ... Dec
 
 
 app = FastAPI(title="Wine cool nights")
-tropical = pd.read_csv(PROCESSED / "tropical_nights.csv")
-daily = {p: pd.read_csv(PROCESSED / f"tmin_{p}.csv", parse_dates=["date"]) for p in PERIODS}
+tropical = pd.read_csv(PROCESSED / "assignment" / "tropical_nights.csv")
+daily = {p: pd.read_csv(PROCESSED / "assignment" / f"tmin_{p}.csv", parse_dates=["date"]) for p in PERIODS}
 
 
 def cool_night_class(tmin):
