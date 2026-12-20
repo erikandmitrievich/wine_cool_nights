@@ -20,13 +20,17 @@ CITIES = {
     "beaune":   (47.02,  4.84),
 }
 
-# "main": the periods the assignment asks for. "long": bonus with 20-year periods,
-# written to data/processed/long and figs/long. Set by `just <step> long`.
+# "main": the periods the assignment asks for.
+# "long": 20-year periods (September only: no harvest dates for 2007-2019).
+# "harvest": 1981-2000 vs 2020-2025, every year has a harvest date.
+# Timelines other than main write to data/processed/<timeline> and figs/<timeline>.
+# Set by `just <step> <timeline>`.
 TIMELINE = os.environ.get("TIMELINE", "main")
 
 PERIODS = {
     "main": {"2000-2005": (2000, 2005), "2020-2025": (2020, 2025)},
     "long": {"1981-2000": (1981, 2000), "2006-2025": (2006, 2025)},
+    "harvest": {"1981-2000": (1981, 2000), "2020-2025": (2020, 2025)},
 }[TIMELINE]
 
 if TIMELINE != "main":
