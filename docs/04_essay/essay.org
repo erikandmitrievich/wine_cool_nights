@@ -1,0 +1,73 @@
+#+title: Are France's classic wine regions losing their cool nights before harvest?
+#+author: Erik An
+#+email: obluda2173@gmail.com
+#+date: 22 December 2026
+#+lastmod: <2026-12-22 17:37>
+#+language: en
+#+options: toc:nil num:nil tags:nil todo:nil ':t ^:{}
+#+startup: overview inlineimages
+
+#+latex_class: article
+#+latex_class_options: [11pt,a4paper]
+#+latex_header: \usepackage[margin=2.5cm]{geometry}
+#+latex_header: \usepackage[main=british]{babel}
+#+latex_header: \usepackage{lmodern}
+#+latex_header: \usepackage{microtype}
+#+latex_header: \usepackage{booktabs}
+#+latex_header: \usepackage[font=small,labelfont=bf]{caption}
+#+latex_header: \usepackage[section]{placeins}
+#+latex_header: \hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue}
+
+* Question
+
+Great wine is said to need warm days and cool nights, above all in the last weeks before harvest. Cool nights in that period are linked to higher acidity (Barnuud et al. 2014) and to better colour and aroma (Tonietto & Carbonneau 2004). The usual measure of these nights is the Cool Night Index, the mean minimum temperature in September (Tonietto & Carbonneau 2004). September was chosen because that is when grapes in the northern hemisphere usually ripened in the 1961-1990 climate the index was built on.
+
+France has warmed since the 1980s, and harvests now start earlier because warmer springs and summers make grapes ripen faster (Cook & Wolkovich 2016). Both changes could make the nights before harvest warmer: the climate itself is warmer, and the last weeks of ripening now fall earlier in the summer. The usual September index sees only the first, because it looks at the same month every year. For vineyards along Lake Neuchâtel, Comte et al. (2022) found that the 30 days before harvest warmed almost three times faster than September. For France's classic wine regions, this has not been measured.
+
+This study asks whether France's classic wine regions are losing their cool nights before harvest. It looks at three towns, one per region: Beaune (Burgundy), Bordeaux and Avignon (Southern Rhône). The nights before harvest are measured as the mean minimum temperature of the 30 days before each year's harvest, and compared with September, the window of the classic index. Night temperatures come from the ERA5 reanalysis (Hersbach et al. 2020), and harvest dates from Daux et al. (2012) and later reports. The main comparison is the trend over every year from 1981 to 2025; the assignment's periods, 2000–2005 and 2020–2025, are compared as well.
+
+* Data + method
+
+The study uses two kinds of data. Night temperatures are daily lows from ERA5 (Hersbach et al. 2020): the lowest of the hourly 2 m temperatures in each calendar day (Paris time), at the grid point nearest each town, for 1981–2025. Harvest dates are the start of picking each year: Daux et al.'s (2012) regional series for 1981–2006, ISVV vintage reports (Bordeaux), one Burgundy producer and Châteauneuf-du-Pape reports for 2007–2019, and web reports for 2020–2025, collected by hand, just like grapes during harvest.
+
+As outlined in the Question section, the study looks at two windows each year: September (1–30 September), as in the classic Cool Night Index, and the 30 days ending the day before that year's harvest. For each window it takes the mean of the daily lows. Tropical nights, nights with a low above 20 °C, are counted per year, as the assignment asks.
+
+Two comparisons are made. The assignment's comparison sets 2000–2005 against 2020–2025. The main one fits a straight line through the yearly values from 1981 to 2025 and gives its slope per decade. To show how sure each result is, the years are redrawn at random 10,000 times and the result is recomputed each time; the middle 95% of these results is the range. If the range excludes 0, the change is beyond chance.
+
+* Results (1¼ pages)
+
+1. Assignment periods: no change beyond chance in either window; tropical nights barely move outside Avignon; the 2003 effect.
+2. 1981–2025: September flat, nights before harvest warmer, harvests earlier (your table, plus a pointer to the figure).
+3. Why: the last month of ripening moved into warmer weeks (mostly timing), and harvests moved because springs and summers warmed.
+
+* Limits (½ page)
+
+A short list: harvest-date sources, the 25–30 km grid, the 30-day window as a simplification, 6-year periods, 2003.
+
+* Answer (¼ page)
+
+The answer in 3–4 sentences, the point about September, and what it does not mean for the wine.
+
+[advice on wine from all regions]
+
+* Figures (1 page): figs/extra/trends.png, optionally one assignment figure
+
+* References (1 page)
+
+|-----------------------------------+----------|
+| *What*                            | *Source* |
+|-----------------------------------+----------|
+| Adaptations given climate change  | [[https://www.mdpi.com/2073-4395/9/9/514][link]]     |
+| Mostly Bordeaux                   |          |
+| Better wines given climate change |          |
+|-----------------------------------+----------|
+|                                   |          |
+|-----------------------------------+----------|
+|                                   |          |
+|-----------------------------------+----------|
+|                                   |          |
+|-----------------------------------+----------|
+|                                   |          |
+|-----------------------------------+----------|
+
+* Annex (optional, 1 page): e.g. the 2000–05 vs 2020–25 tables, if Results runs long
