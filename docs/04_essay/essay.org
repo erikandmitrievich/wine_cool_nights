@@ -2,9 +2,9 @@
 #+author: Erik An
 #+email: obluda2173@gmail.com
 #+date: 22 December 2026
-#+lastmod: <2026-12-22 17:37>
+#+lastmod: <2026-12-22 18:03>
 #+language: en
-#+options: toc:nil num:nil tags:nil todo:nil ':t ^:{}
+#+options: toc:nil num:t tags:nil todo:nil ':t ^:{}
 #+startup: overview inlineimages
 
 #+latex_class: article
@@ -17,6 +17,13 @@
 #+latex_header: \usepackage[font=small,labelfont=bf]{caption}
 #+latex_header: \usepackage[section]{placeins}
 #+latex_header: \hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue}
+#+latex_header: \usepackage{newunicodechar}
+#+latex_header: \newunicodechar{−}{\ensuremath{-}}
+#+latex_header: \usepackage{float}
+#+latex_header: \setcounter{secnumdepth}{0}
+
+#+latex: \tableofcontents
+#+latex: \clearpage
 
 * Question
 
@@ -34,11 +41,46 @@ As outlined in the Question section, the study looks at two windows each year: S
 
 Two comparisons are made. The assignment's comparison sets 2000–2005 against 2020–2025. The main one fits a straight line through the yearly values from 1981 to 2025 and gives its slope per decade. To show how sure each result is, the years are redrawn at random 10,000 times and the result is recomputed each time; the middle 95% of these results is the range. If the range excludes 0, the change is beyond chance.
 
-* Results (1¼ pages)
+* Results
 
-1. Assignment periods: no change beyond chance in either window; tropical nights barely move outside Avignon; the 2003 effect.
-2. 1981–2025: September flat, nights before harvest warmer, harvests earlier (your table, plus a pointer to the figure).
-3. Why: the last month of ripening moved into warmer weeks (mostly timing), and harvests moved because springs and summers warmed.
+For the assignment's periods, no change goes beyond chance (Table 1, Figures 1–2). Nights warmed in both windows in all three towns, by 0.5 to 1.2 °C between 2000–2005 and 2020–2025, but every range includes 0: six years against six is too short to tell a change from ordinary year-to-year variation. The 2003 heatwave adds to this, because it falls in the early period and raises its mean.
+
+#+attr_latex: :placement [H]
+#+caption: Change in mean night low (°C) from 2000–2005 to 2020–2025, with 95% range.
+| Window                 | Beaune                | Bordeaux              | Avignon               |
+|------------------------+-----------------------+-----------------------+-----------------------|
+| September              | +0.75 (−0.45 to 2.05) | +1.16 (−0.19 to 2.55) | +0.51 (−0.50 to 1.46) |
+| 30 days before harvest | +0.60 (−1.70 to 2.56) | +0.90 (−1.34 to 2.97) | +0.78 (−0.80 to 2.08) |
+
+#+attr_latex: :placement [H]
+#+caption: Mean night low per year in September and in the 30 days before harvest, 2000–2005 and 2020–2025. Dashed lines are period means.
+file:../../figs/assignment/cool_nights_by_year.png
+
+#+attr_latex: :width 0.85\textwidth :placement [H]
+#+caption: Mean night low by month, and by day in August–September (7-day running mean), 2000–2005 vs 2020–2025.
+file:../../figs/assignment/monthly_climatology.png
+
+Moreover, tropical nights (Figure 3) barely move outside Avignon, missing most of the low temperature changes relevant to the wine. They rose from 28.2 to 34.2 a year in Avignon, 7.5 to 8.2 in Bordeaux and 2.7 to 2.8 in Beaune, and even these counts hang on single summers: 13 of Beaune's 16 tropical nights in 2000–2005 came in 2003.
+
+#+attr_latex: :placement [H]
+#+caption: Tropical nights (low above 20 °C) per year, 2000–2005 and 2020–2025.
+file:../../figs/assignment/tropical_nights_by_period.png
+
+Over every year from 1981 to 2025 the picture is clearer (Table 2, Figure 4). September nights did not change beyond chance, at about +0.1 °C per decade in all three towns. The nights before harvest warmed in all three, by 0.4 to 0.7 °C per decade, and no range includes 0. Harvests moved earlier by 2.7 to 5.0 days per decade.
+
+#+attr_latex: :placement [H]
+#+caption: Trends per decade, 1981–2025, with 95% ranges.
+| Town     | Harvest date             | Nights before harvest   | September nights         |
+|----------+--------------------------+-------------------------+--------------------------|
+| Beaune   | −4.6 days (−6.2 to −2.9) | +0.70 °C (0.37 to 1.03) | +0.10 °C (−0.15 to 0.37) |
+| Bordeaux | −2.7 days (−4.7 to −0.7) | +0.41 °C (0.05 to 0.74) | +0.11 °C (−0.15 to 0.38) |
+| Avignon  | −5.0 days (−7.0 to −3.0) | +0.63 °C (0.38 to 0.87) | +0.08 °C (−0.15 to 0.34) |
+
+The two windows differ because ripening has moved. In every year of the assignment's periods, the 30 days before harvest were 2.4 to 4 °C warmer than September. So as harvests move earlier, the last month of ripening falls into warmer weeks, even when September itself stays the same. Harvests moved because warmer springs and summers make grapes ripen faster (Cook & Wolkovich 2016). Most of the warming before harvest therefore comes from this shift in timing; the rest comes from late summer itself getting warmer.
+
+#+attr_latex: :placement [H]
+#+caption: Harvest start (top) and mean night low in September and in the 30 days before harvest (bottom), per year, 1981–2025, with straight-line trends.
+file:../../figs/extra/trends.png
 
 * Limits (½ page)
 
