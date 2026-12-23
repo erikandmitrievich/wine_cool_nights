@@ -2,7 +2,7 @@
 #+author: Erik An
 #+email: obluda2173@gmail.com
 #+date: <2026-12-03>
-#+lastmod: <2026-12-16 15:10>
+#+lastmod: <2026-12-23 13:02>
 #+options: toc:nil num:nil tags:nil
 #+startup: overview inlineimages
 
@@ -117,23 +117,23 @@ Project consists of 6 parts, for which the points are gained.
 - [X] =GET /compare?city== → P2 − P1 per metric
 - [X] GitHub private → link on Moodle → public after 08.01.2027
 
-** TODO 4. Extra (8)
+** DONE 4. Extra (8)
 
-- [ ] Cool Night Index: mean tmin_c in September per city-year
+- [X] Cool Night Index: mean tmin_c in September per city-year
   - class: ≤12 very cool | 12–14 cool | 14–18 temperate | >18 warm
-- [ ] Nights > 15°C in Aug–Sep per city-year
-- [ ] Fig 3: Sept Tmin per year with class bands
-- [ ] Validation: ERA5 vs nearest Météo-France station (daily Tn, data.gouv.fr) → difference in tropical nights + Sept Tmin
-- [ ] Optional: 30 days before harvest start instead of September (if dates found)
+- [X] Nights > 15°C in Aug–Sep per city-year
+- [X] Fig 3: Sept Tmin per year with class bands
+- [X] Validation: ERA5 vs nearest Météo-France station (daily Tn, data.gouv.fr) → difference in tropical nights + Sept Tmin
+- [X] Optional: 30 days before harvest start instead of September (if dates found)
 
-** TODO 5. Essay (3 p + 1 fig + 1 refs + 1 annex)
+** DONE 5. Essay (3 p + 1 fig + 1 refs + 1 annex)
 
-- [ ] Question + rule "warm days, cool nights" — 0.5 p
-- [ ] Data + method — 0.5 p
-- [ ] Results — 1.25 p
-- [ ] Limits: 25–30 km grid, no slopes; 6 vs 6 yrs; 2003 in P1; day heat matters too; nights ≠ wine — 0.5 p
-- [ ] Answer — 0.25 p
-- [ ] Refs: Hersbach 2020 (ERA5); Tonietto & Carbonneau 2004 (Cool Night Index); Gaiotti 2018 (night temp → colour); Météo-France
+- [X] Question + rule "warm days, cool nights" — 0.5 p
+- [X] Data + method — 0.5 p
+- [X] Results — 1.25 p
+- [X] Limits: 25–30 km grid, no slopes; 6 vs 6 yrs; 2003 in P1; day heat matters too; nights ≠ wine — 0.5 p
+- [X] Answer — 0.25 p
+- [X] Refs: Hersbach 2020 (ERA5); Tonietto & Carbonneau 2004 (Cool Night Index); Gaiotti 2018 (night temp → colour); Météo-France
 
 ** TODO 6. Pitch (90 s)
 
