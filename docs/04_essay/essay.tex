@@ -1,0 +1,151 @@
+% Created 2026-12-23 Wed 11:17
+% Intended LaTeX compiler: pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{wrapfig}
+\usepackage{rotating}
+\usepackage[normalem]{ulem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{capt-of}
+\usepackage{hyperref}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[main=british, english]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[section]{placeins}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue}
+\usepackage{newunicodechar}
+\newunicodechar{−}{\ensuremath{-}}
+\usepackage{float}
+\setcounter{secnumdepth}{0}
+\author{Erik An}
+\date{22 December 2026}
+\title{Are France's classic wine regions losing their cool nights before harvest?}
+\hypersetup{
+ pdfauthor={Erik An},
+ pdftitle={Are France's classic wine regions losing their cool nights before harvest?},
+ pdfkeywords={},
+ pdfsubject={},
+ pdfcreator={Emacs 30.2 (Org mode 9.7.29)}, 
+ pdflang={English}}
+\begin{document}
+
+\maketitle
+\tableofcontents
+\clearpage
+\section{Question}
+\label{sec:org7764c99}
+
+Great wine is said to need warm days and cool nights, above all in the last weeks before harvest. Cool nights in that period are linked to higher acidity (Barnuud et al. 2014) and to better colour and aroma (Tonietto \& Carbonneau 2004). The usual measure of these nights is the Cool Night Index, the mean minimum temperature in September (Tonietto \& Carbonneau 2004). September was chosen because that is when grapes in the northern hemisphere usually ripened in the 1961-1990 climate the index was built on.
+
+France has warmed since the 1980s, and harvests now start earlier because warmer springs and summers make grapes ripen faster (Cook \& Wolkovich 2016). Both changes could make the nights before harvest warmer: the climate itself is warmer, and the last weeks of ripening now fall earlier in the summer. The usual September index sees only the first, because it looks at the same month every year. For vineyards along Lake Neuchâtel, Comte et al. (2022) found that the 30 days before harvest warmed almost three times faster than September. For France's classic wine regions, this has not been measured.
+
+This study asks whether France's classic wine regions are losing their cool nights before harvest. It looks at three towns, one per region: Beaune (Burgundy), Bordeaux and Avignon (Southern Rhône). The nights before harvest are measured as the mean minimum temperature of the 30 days before each year's harvest, and compared with September, the window of the classic index. Night temperatures come from the ERA5 reanalysis (Hersbach et al. 2020), and harvest dates from Daux et al. (2012) and later reports. The main comparison is the trend over every year from 1981 to 2025; the assignment's periods, 2000–2005 and 2020–2025, are compared as well.
+\section{Data + method}
+\label{sec:org8836dd0}
+
+The study uses two kinds of data. Night temperatures are daily lows from ERA5 (Hersbach et al. 2020): the lowest of the hourly 2 m temperatures in each calendar day (Paris time), at the grid point nearest each town, for 1981–2025. Harvest dates are the start of picking each year: Daux et al.'s (2012) regional series for 1981–2006, ISVV vintage reports (Bordeaux), one Burgundy producer and Châteauneuf-du-Pape reports for 2007–2019, and web reports for 2020–2025, collected by hand, just like grapes during harvest.
+
+As outlined in the Question section, the study looks at two windows each year: September (1–30 September), as in the classic Cool Night Index, and the 30 days ending the day before that year's harvest. For each window it takes the mean of the daily lows. Tropical nights, nights with a low above 20 °C, are counted per year, as the assignment asks.
+
+Two comparisons are made. The assignment's comparison sets 2000–2005 against 2020–2025. The main one fits a straight line through the yearly values from 1981 to 2025 and gives its slope per decade. To show how sure each result is, the years are redrawn at random 10,000 times and the result is recomputed each time; the middle 95\% of these results is the range. If the range excludes 0, the change is beyond chance.
+\section{Results}
+\label{sec:orgf4b3a23}
+
+For the assignment's periods, no change goes beyond chance (Table 1, Figures 1–2). Nights warmed in both windows in all three towns, by 0.5 to 1.2 °C between 2000–2005 and 2020–2025, but every range includes 0: six years against six is too short to tell a change from ordinary year-to-year variation. The 2003 heatwave adds to this, because it falls in the early period and raises its mean.
+
+\begin{table}[H]
+\caption{Change in mean night low (°C) from 2000–2005 to 2020–2025, with 95\% range.}
+\centering
+\begin{tabular}{llll}
+Window & Beaune & Bordeaux & Avignon\\
+\hline
+September & +0.75 (−0.45 to 2.05) & +1.16 (−0.19 to 2.55) & +0.51 (−0.50 to 1.46)\\
+30 days before harvest & +0.60 (−1.70 to 2.56) & +0.90 (−1.34 to 2.97) & +0.78 (−0.80 to 2.08)\\
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.9\linewidth]{../../figs/assignment/cool_nights_by_year.png}
+\caption{Mean night low per year in September and in the 30 days before harvest, 2000–2005 and 2020–2025. Dashed lines are period means.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.9\linewidth]{../../figs/assignment/monthly_climatology.png}
+\caption{Mean night low by month, and by day in August–September (7-day running mean), 2000–2005 vs 2020–2025.}
+\end{figure}
+
+Moreover, tropical nights (Figure 3) barely move outside Avignon, missing most of the low temperature changes relevant to the wine. They rose from 28.2 to 34.2 a year in Avignon, 7.5 to 8.2 in Bordeaux and 2.7 to 2.8 in Beaune, and even these counts hang on single summers: 13 of Beaune's 16 tropical nights in 2000–2005 came in 2003.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.9\linewidth]{../../figs/assignment/tropical_nights_by_period.png}
+\caption{Tropical nights (low above 20 °C) per year, 2000–2005 and 2020–2025.}
+\end{figure}
+
+Over every year from 1981 to 2025 the picture is clearer (Table 2, Figure 4). September nights did not change beyond chance, at about +0.1 °C per decade in all three towns. The nights before harvest warmed in all three, by 0.4 to 0.7 °C per decade, and no range includes 0. Harvests moved earlier by 2.7 to 5.0 days per decade.
+
+\begin{table}[H]
+\caption{Trends per decade, 1981–2025, with 95\% ranges.}
+\centering
+\begin{tabular}{llll}
+Town & Harvest date & Nights before harvest & September nights\\
+\hline
+Beaune & −4.6 days (−6.2 to −2.9) & +0.70 °C (0.37 to 1.03) & +0.10 °C (−0.15 to 0.37)\\
+Bordeaux & −2.7 days (−4.7 to −0.7) & +0.41 °C (0.05 to 0.74) & +0.11 °C (−0.15 to 0.38)\\
+Avignon & −5.0 days (−7.0 to −3.0) & +0.63 °C (0.38 to 0.87) & +0.08 °C (−0.15 to 0.34)\\
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.9\linewidth]{../../figs/extra/trends.png}
+\caption{Harvest start (top) and mean night low in September and in the 30 days before harvest (bottom), per year, 1981–2025, with straight-line trends.}
+\end{figure}
+
+The two windows differ because ripening has moved. In every year of the assignment's periods, the 30 days before harvest were 2.4 to 4 °C warmer than September. So as harvests move earlier, the last month of ripening falls into warmer weeks, even when September itself stays the same. Harvests moved because warmer springs and summers make grapes ripen faster (Cook \& Wolkovich 2016). Most of the warming before harvest therefore comes from this shift in timing; the rest comes from late summer itself getting warmer.
+\section{Limits}
+\label{sec:orga00df3a}
+
+\begin{itemize}
+\item Harvest dates come from different sources. Daux et al. (2012) give regional averages up to 2006; after that the dates come from other sources for each region, and for 2020–2025 they mix several kinds of date, such as official openings and single estates. Where sources overlap, the Burgundy producer agrees well with Daux (1.6 days later on average over 1981–2006). For Bordeaux only 2005 and 2006 overlap, and they disagree; the Avignon join cannot be checked, and Avignon has no dates for 2010 and 2011. The Bordeaux trend is therefore the least certain.
+
+\item ERA5 grid squares are 25–30 km wide, so they miss slopes, valleys and town heat. The Bordeaux square covers the city and parts of Pessac-Léognan and Entre-Deux-Mers, but not the Médoc or Saint-Émilion.
+
+\item The 30 days before harvest stand in for the last phase of ripening. Thirty days is a convention, not a measured optimum, and the real length varies by grape and year.
+
+\item The assignment's periods are only six years each, and the 2003 heatwave falls in the early one, so that comparison cannot show a change beyond chance.
+
+\item The study measures temperature, not wine. Day temperatures matter as well (Barnuud et al. 2014).
+\end{itemize}
+\section{Answer}
+\label{sec:org3a9e473}
+
+Yes, France's classic wine regions are losing their cool nights before harvest. Since 1981 the nights of the last month before harvest have warmed by 0.4 to 0.7 °C per decade in Beaune, Bordeaux and Avignon, mostly because ripening now ends earlier, in warmer late-summer weeks; late summer itself getting warmer adds the rest. The earlier harvests are not a choice by growers but a result of warmer springs and summers.
+
+The classic Cool Night Index misses this. September nights barely changed (+0.1 °C per decade), so an index fixed to September, chosen for the harvest timing of 1961–1990, shows almost no change while the nights the grapes ripen in have warmed. The short assignment comparison, 2000–2005 against 2020–2025, cannot show the change either.
+
+This does not mean the wine is worse now. The study measures temperature, not wine, and growers and winemakers can respond, for example with later-ripening varieties (van Leeuwen et al. 2019) or by adding acid to the must (Dequin et al. 2017).
+\section{References}
+\label{sec:org6fa429e}
+
+\begin{itemize}
+\item Barnuud, N. N., Zerihun, A., Gibberd, M., \& Bates, B. (2014). Berry composition and climate: responses and empirical models. International Journal of Biometeorology, 58(6), 1207–1223. \url{https://doi.org/10.1007/s00484-013-0715-2}
+\item Comte, V., Schneider, L., Calanca, P., \& Rebetez, M. (2022). Effects of climate change on bioclimatic indices in vineyards along Lake Neuchatel, Switzerland. Theoretical and Applied Climatology, 147(1–2), 423–436. \url{https://doi.org/10.1007/s00704-021-03836-1}
+\item Cook, B. I., \& Wolkovich, E. M. (2016). Climate change decouples drought from early wine grape harvests in France. Nature Climate Change, 6(7), 715–719. \url{https://doi.org/10.1038/nclimate2960}
+\item Copernicus Climate Change Service (2025). ERA5 hourly time-series data on single levels from 1940 to present. ECMWF. \url{https://doi.org/10.24381/1cf1ad76} (accessed December 2026)
+\item Daux, V., Garcia de Cortazar-Atauri, I., Yiou, P., Chuine, I., Garnier, E., Le Roy Ladurie, E., Mestre, O., \& Tardaguila, J. (2012). An open-access database of grape harvest dates for climate research: data description and quality assessment. Climate of the Past, 8(5), 1403–1418. \url{https://doi.org/10.5194/cp-8-1403-2012}. Data: \url{https://doi.org/10.25921/2xg2-mt70} (accessed December 2026)
+\item Dequin, S., Escudier, J.-L., Bely, M., Noble, J., Albertin, W., Masneuf-Pomarède, I., Marullo, P., Salmon, J.-M., \& Sablayrolles, J.-M. (2017). How to adapt winemaking practices to modified grape composition under climate change conditions. OENO One, 51(2), 205–214. \url{https://doi.org/10.20870/oeno-one.2016.0.0.1584}
+\item Hersbach, H., Bell, B., Berrisford, P., et al. (2020). The ERA5 global reanalysis. Quarterly Journal of the Royal Meteorological Society, 146, 1999–2049. \url{https://doi.org/10.1002/qj.3803}
+\item Tonietto, J., \& Carbonneau, A. (2004). A multicriteria climatic classification system for grape-growing regions worldwide. Agricultural and Forest Meteorology, 124(1–2), 81–97. \url{https://doi.org/10.1016/j.agrformet.2003.06.001}
+\item van Leeuwen, C., Destrac-Irvine, A., Dubernet, M., Duchêne, E., Gowdy, M., Marguerit, E., Pieri, P., Parker, A., de Rességuier, L., \& Ollat, N. (2019). An update on the impact of climate change in viticulture and potential adaptations. Agronomy, 9(9), 514. \url{https://doi.org/10.3390/agronomy9090514}
+\end{itemize}
+\end{document}

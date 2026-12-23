@@ -2,7 +2,7 @@
 #+author: Erik An
 #+email: obluda2173@gmail.com
 #+date: <2026-12-16>
-#+lastmod: <2026-12-22 12:41>
+#+lastmod: <2026-12-23 11:09>
 #+options: toc:nil num:nil tags:nil
 #+startup: overview inlineimages
 
@@ -104,7 +104,6 @@ The standard heat measure says little about the northern regions, as it misses c
 - Daux covers 1981–2006. My 2007–2019 dates come from the ISVV (Bordeaux wine research institute), a Burgundy producer and Châteauneuf reports, and 2020–25 from web reports. Data is not really consistent.
 
 - 2003 had an anomaly high temperature which affects the global pattern. Fixable by bootstrap.
-
 
 * Answer
 
